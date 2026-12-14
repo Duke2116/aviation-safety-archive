@@ -18,7 +18,7 @@ outputs:
 params:
   env: production
   title: "Aviation Safety, Quality & EBT Archive"
-  description: "ICAO · FAA · IAQG 기반 항공안전(SMS·FDAP/FOQA), 품질경영(QMS·IEP·AS9100), EBT/CBTA 데이터 아카이브"
+  description: "ICAO · FAA 기반 운항 부문 데이터 안전관리(SMS·FDAP/FOQA), 운항 품질경영(QA·IEP·SOP), EBT/CBTA 아카이브"
   author: "Aviation SQE Archive"
   label:
     text: "Aviation SQE Archive"
@@ -36,11 +36,11 @@ params:
   comments: false
 
   homeInfoParams:
-    Title: "Aviation Safety, Quality & EBT Archive"
+    Title: "Flight Ops Safety, Quality & EBT Archive"
     Content: >
-      ICAO Annex/Doc · FAA 규정(14 CFR, AC, Order) · IAQG 표준을 기반으로
-      **데이터 기반 안전관리(SMS·FDAP/FOQA)**, **항공 품질경영(QMS·IEP·AS9100/9110)**,
-      그리고 **역량·증거 기반 훈련(EBT·CBTA·AQP)**을 통합 정리하는 항공 전문 아카이브입니다.
+      ICAO Annex/Doc · FAA 규정(14 CFR, AC, Order) · IATA IOSA를 기반으로
+      **운항 부문 데이터 기반 안전관리(SMS·FDAP/FOQA)**, **운항 품질경영(Flight Ops QA·IEP·SOP)**,
+      그리고 **역량·증거 기반 조종사 훈련(EBT·CBTA·AQP)**을 집중 정리하는 파일럿 지망생 · 운항 전문 아카이브입니다.
 
   fuseOpts:
     isCaseSensitive: false
@@ -58,7 +58,7 @@ menu:
       url: "/posts/sms-data/"
       weight: 10
     - identifier: nav-qms-quality
-      name: "품질경영 (QMS)"
+      name: "운항 품질경영"
       url: "/posts/qms-quality/"
       weight: 20
     - identifier: nav-ebt-cbta
