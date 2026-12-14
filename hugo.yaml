@@ -1,0 +1,82 @@
+baseURL: "https://YOUR_GITHUB_USERNAME.github.io/aviation-safety-archive/"
+languageCode: "ko-kr"
+defaultContentLanguage: "ko"
+title: "Aviation Safety & EBT Archive"
+theme: "PaperMod"
+paginate: 10
+enableRobotsTXT: true
+hasCJKLanguage: true
+
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
+
+params:
+  env: production
+  title: "Aviation Safety & EBT Archive"
+  description: "ICAO Annex/Doc 및 FAA 규정 기반 데이터 중심 항공안전관리(SMS·FDAP/FOQA)와 EBT/CBTA 훈련 체계 정리 아카이브"
+  author: "Aviation Safety Archive"
+  DateFormat: "2006-01-02"
+  defaultTheme: auto
+  ShowReadingTime: true
+  ShowShareButtons: false
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: true
+  ShowCodeCopyButtons: true
+  ShowWordCount: true
+  ShowToc: true
+  TocOpen: true
+  UseHugoToc: true
+  comments: false
+
+  homeInfoParams:
+    Title: "Aviation Safety & EBT Archive"
+    Content: >
+      ICAO Annex/Doc과 FAA 규정(14 CFR, AC, Order)을 중심으로
+      **데이터 기반 안전관리(SMS · FDAP/FOQA · Safety Intelligence)**와
+      **역량·증거 기반 훈련(EBT · CBTA · AQP)**을 체계적으로 분석·요약하는 장기 아카이브입니다.
+
+  fuseOpts:
+    isCaseSensitive: false
+    shouldSort: true
+    location: 0
+    distance: 1000
+    threshold: 0.4
+    minMatchCharLength: 0
+    keys: ["title", "permalink", "summary", "content"]
+
+menu:
+  main:
+    - identifier: sms-data
+      name: "데이터 안전관리"
+      url: "/categories/sms-data/"
+      weight: 10
+    - identifier: ebt-cbta
+      name: "EBT · CBTA"
+      url: "/categories/ebt-cbta/"
+      weight: 20
+    - identifier: cross-ref
+      name: "ICAO vs FAA"
+      url: "/categories/cross-reference/"
+      weight: 30
+    - identifier: archives
+      name: "아카이브"
+      url: "/archives/"
+      weight: 40
+    - identifier: search
+      name: "검색"
+      url: "/search/"
+      weight: 50
+    - identifier: about
+      name: "소개"
+      url: "/about/"
+      weight: 60
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+  highlight:
+    noClasses: false

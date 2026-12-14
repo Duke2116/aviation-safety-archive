@@ -1,0 +1,27 @@
+# Hugo build artifacts
+/public/
+/resources/
+.hugo_build.lock
+
+# Theme (cloned automatically during GitHub Actions build)
+/themes/
+
+# CRITICAL: Never push copyrighted raw PDFs (AV-DATA / ICAO) or temp caches to GitHub!
+/inbox/icao/*.pdf
+/inbox/icao/*.PDF
+/inbox/icao/*.docx
+/inbox/icao/*.pptx
+/inbox/icao/*.xlsx
+/inbox/icao/*.zip
+/inbox/processed/*
+!/inbox/processed/.gitkeep
+/cache/*
+!/cache/gdrive/.gitkeep
+/cache/gdrive/*
+!/cache/gdrive/.gitkeep
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+*.tmp
+*.log

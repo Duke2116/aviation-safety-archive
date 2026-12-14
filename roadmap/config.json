@@ -1,0 +1,22 @@
+{
+  "project_name": "Aviation Safety & EBT Archive",
+  "project_root": "C:/Users/songh/.gemini/antigravity/scratch/aviation-safety-archive",
+  "timezone": "America/New_York",
+  "schedule_cron": "CRON_TZ=America/New_York 0 9 * * 2,5",
+  "sources": {
+    "local_icao_inbox": "C:/Users/songh/.gemini/antigravity/scratch/aviation-safety-archive/inbox/icao",
+    "local_processed_dir": "C:/Users/songh/.gemini/antigravity/scratch/aviation-safety-archive/inbox/processed",
+    "gdrive_inbox_folder_name": "Aviation-Blog-Inbox",
+    "gdrive_inbox_folder_id": "",
+    "gdrive_cache_dir": "C:/Users/songh/.gemini/antigravity/scratch/aviation-safety-archive/cache/gdrive"
+  },
+  "publishing": {
+    "platform": "github-pages-hugo",
+    "git_publish_enabled": false,
+    "git_remote": "origin",
+    "git_branch": "main",
+    "posts_per_run": 1,
+    "notify_via_gmail": false,
+    "notify_email": "songhj122119@gmail.com"
+  }
+}
