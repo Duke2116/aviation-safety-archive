@@ -3,15 +3,15 @@
 - **스케줄**: 매주 화·금 오전 09:00 (`America/New_York`)
 - **발행 모드**: GitHub Pages 100% 무인 자동 발행 (`git_publish_enabled: true`)
 - **라이브 블로그 주소**: https://Duke2116.github.io/aviation-safety-archive/
+- **소개 및 로드맵 페이지**: https://Duke2116.github.io/aviation-safety-archive/about/
 - **GitHub 저장소**: https://github.com/Duke2116/aviation-safety-archive
 - **로컬 ICAO 입력 폴더**: `inbox/icao/`
 - **Google Drive 입력 폴더**: `Aviation-Blog-Inbox` (ICAO 외 FAA/참고자료)
 
-## 발행 진행 현황 (2 / 28 완료 + 인트로 1편)
+## 발행 진행 현황 (2 / 27 완료)
 
 | # | 상태 | 카테고리 | 기관 | 문서 | 제목 |
 |---|---|---|---|---|---|
-| 00 | ✅ 발행됨 | cross-reference | ICAO · FAA · IATA | Roadmap | [운항 부문 안전·품질경영(SMS·Flight Ops QA)과 EBT/CBTA 마스터 로드맵 소개](content/posts/cross-reference/2026-12-14-archive-roadmap-intro.md) |
 | 01 | ✅ 발행됨 | sms-data | FAA | 14 CFR Part 5 & AC 120-92D | [FAA 14 CFR Part 5 & AC 120-92D: 항공 서비스 제공자의 데이터 기반 SMS 구축 가이드](content/posts/sms-data/2026-12-14-faa-part5-ac120-92d.md) |
 | 02 | ✅ 발행됨 | sms-data | FAA | FAA AC 120-82 | [FAA AC 120-82 (FOQA): 비행자료 품질보증 프로그램의 구조와 데이터 활용 실무](content/posts/sms-data/2026-12-14-faa-ac120-82-foqa.md) |
 | 03 | ⏳ 대기 | qms-quality | FAA | FAA AC 120-59B | IEP: 운항 부문 내부평가 프로그램과 운항 품질보증(QA)·SMS 연계 |
@@ -35,8 +35,7 @@
 | 21 | ⏳ 대기 | ebt-cbta | ICAO | ICAO Doc 9941 | CBTA 훈련과정 개발 방법론(ADDIE 확장 모델) 실무 가이드 |
 | 22 | ⏳ 대기 | ebt-cbta | ICAO | ICAO Doc 10011 | UPRT: 비정상자세 예방·회복 훈련과 EBT 시나리오 연계 |
 | 23 | ⏳ 대기 | ebt-cbta | ICAO | Annex 1 & Annex 6 Part I | CBTA·EBT·FDAP의 국제표준(SARPs) 법적 근거 총정리 |
-| 24 | ⏳ 대기 | cross-reference | ICAO & FAA | Annex 19 vs Part 5 | [교차 비교] ICAO SMS vs FAA SMS |
-| 25 | ⏳ 대기 | cross-reference | ICAO · FAA · IATA | Ops QA vs SMS | [교차 비교] 운항 품질경영(Flight Ops QA) vs 운항 안전관리(SMS) |
-| 26 | ⏳ 대기 | cross-reference | ICAO & FAA | Doc 10000 vs AC 120-82 | [교차 비교] ICAO FDAP vs FAA FOQA |
-| 27 | ⏳ 대기 | cross-reference | ICAO & FAA | Doc 9995/9868 vs AC 120-54A | [교차 비교] ICAO EBT·CBTA vs FAA AQP |
-| 28 | ⏳ 대기 | cross-reference | ICAO · FAA · IATA | 운항 통합 아키텍처 | [종합] 운항 중심 폐루프 데이터 기반 안전·품질·훈련 통합 시스템 설계 |
+| 24 | ⏳ 대기 | integration | ICAO · FAA · IATA | Flight Ops QA + SMS | 운항 QA(IEP·IOSA) + 운항 SMS 통합경영(IMS) 거버넌스 설계 |
+| 25 | ⏳ 대기 | integration | ICAO · FAA | FOQA + ASAP + LOSA | FOQA/FDAP + ASAP + LOSA 이종 운항 데이터 융합 파이프라인 설계 |
+| 26 | ⏳ 대기 | integration | ICAO · FAA | Safety/QA → EBT/AQP | 운항 안전·품질 데이터에서 EBT/AQP 훈련 시나리오로의 자동 연계 및 효과 검증 |
+| 27 | ⏳ 대기 | integration | ICAO · FAA · IATA | 폐루프 SQE 아키텍처 | [종합 아키텍처] 운항 중심 폐루프(Closed-Loop) 데이터 기반 안전·품질·훈련(SQE) 통합 시스템 |

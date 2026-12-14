@@ -69,9 +69,9 @@ menu:
       name: "EBT · CBTA"
       url: "/posts/ebt-cbta/"
       weight: 30
-    - identifier: nav-cross-ref
-      name: "비교 · 통합"
-      url: "/posts/cross-reference/"
+    - identifier: nav-integration
+      name: "운항 통합(IMS)"
+      url: "/posts/integration/"
       weight: 40
     - identifier: archives
       name: "아카이브"

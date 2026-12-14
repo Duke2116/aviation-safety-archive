@@ -1,14 +1,15 @@
 # Aviation SQE Archive (Flight Operations Safety · Quality · EBT)
 
-ICAO Annex/Doc, FAA 규정(14 CFR · AC · Order), IATA IOSA 표준을 중심으로 **운항 부문(Flight Operations) 데이터 기반 안전관리(SMS · FDAP/FOQA · Safety Intelligence)**, **운항 품질경영(Flight Ops QA · IEP · SOP)**, **EBT/CBTA · AQP 조종사 훈련** 문서를 체계적으로 정리하고 **GitHub Pages (Hugo + PaperMod)**로 100% 무인 자동 발행하는 로컬 자동화 블로그 프로젝트입니다.
+ICAO Annex/Doc, FAA 규정(14 CFR · AC · Order), IATA IOSA 표준을 중심으로 **운항 부문(Flight Operations) 데이터 기반 안전관리(SMS · FDAP/FOQA · Safety Intelligence)**, **운항 품질경영(Flight Ops QA · IEP · SOP)**, **EBT/CBTA · AQP 조종사 훈련**, 그리고 **운항 통합경영(IMS)** 문서를 체계적으로 정리하고 **GitHub Pages (Hugo + PaperMod)**로 100% 무인 자동 발행하는 로컬 자동화 블로그 프로젝트입니다.
 
 ## 주요 구조
-- `content/posts/`: 자동 발행되는 블로그 글 (`sms-data`, `qms-quality`, `ebt-cbta`, `cross-reference`)
-- `assets/css/extended/custom.css` & `layouts/`: Aerospace 에디토리얼 커스텀 디자인 시스템, 히어로 대시보드, Pillar 카드, `callout` 숏코드, Mermaid 테마
+- `content/posts/`: 자동 발행되는 블로그 글 (`sms-data`, `qms-quality`, `ebt-cbta`, `integration`)
+- `content/about.md`: 아카이브 소개, 4대 핵심 영역, 27편 연재 마스터 로드맵
+- `assets/css/extended/custom.css` & `layouts/`: Aerospace 에디토리얼 커스텀 디자인 시스템, 히어로 대시보드, Pillar 카드, Sticky TOC + ScrollSpy, `callout`/Alert 블록, Mermaid 테마
 - `inbox/icao/`: **[로컬]** 도서관(AV-DATA 등)에서 직접 다운로드한 ICAO PDF를 넣어두는 폴더 (`.gitignore`로 GitHub 업로드 원천 차단)
 - **Google Drive (`Aviation-Blog-Inbox`)**: ICAO 외 FAA·운항 참고자료를 올려두면 자동으로 읽어 분석
-- `roadmap/master_roadmap.json`: 28편 운항 중심 마스터 커리큘럼 및 발행 상태 추적 DB
-- `roadmap/style_guide.md`: 운항 부문 집중 원칙, `callout` 숏코드 규칙, 저작권 준수 원칙, Mermaid 다이어그램 규칙
+- `roadmap/master_roadmap.json`: 27편 운항 중심 마스터 커리큘럼 및 발행 상태 추적 DB
+- `roadmap/style_guide.md`: 운항 부문 집중 원칙, `callout`/Alert 규칙, 강조 기호(`**`) 금지 규칙, 저작권 준수 원칙, Mermaid 다이어그램 규칙
 - `AUTOMATION_SPEC.md`: 매주 화·금 오전 9시(`America/New_York`) Antigravity 스케줄 자동화가 실행하는 작업 지침서
 - `DASHBOARD.md`: 전체 발행 현황표
 - `.github/workflows/hugo.yml`: GitHub 푸시 즉시 Hugo + PaperMod 빌드 및 GitHub Pages 라이브 배포 워크플로우

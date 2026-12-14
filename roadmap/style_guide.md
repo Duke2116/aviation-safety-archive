@@ -6,6 +6,7 @@
   - **운항 안전관리 (SMS · Safety Intelligence)**: Annex 19, Doc 9859, Doc 10000(FDAP), Doc 10159, Doc 10151, 14 CFR Part 5, AC 120-92D, AC 120-82(FOQA), AC 120-66C(ASAP), AC 120-90(LOSA), ASIAS
   - **운항 품질경영 (Flight Ops QA · IEP · SOP)**: FAA AC 120-59B(운항 IEP), AC 120-71B(조종실 SOP · Pilot Monitoring), ICAO Doc 8335 & Annex 6 Part I, ICAO Doc 9803(LOSA), IATA IOSA(ORG · FLT)
   - **역량·증거 기반 조종사 훈련 (EBT · CBTA · AQP)**: Doc 9995, Doc 9868, Doc 9941, Doc 10011, Annex 1/6, AC 120-54A(AQP)
+  - **운항 통합경영 (`integration`)**: 운항 SMS + 운항 QA(IEP·IOSA) + FOQA/ASAP/LOSA 데이터 융합 + EBT/CBTA 폐루프 통합 아키텍처 *(참고: 개별 문서 간 ICAO vs FAA 비교는 독립 탭이 아니라 각 문서 글의 5번 섹션에 직접 수록합니다.)*
 - **전사/타 부문 연계 기준**: 정비·제작·공항·객실 등 타 부문 내용은 **운항 안전·조종실 운항품질과 직접 맞닿는 인터페이스**(예: 중착륙 데이터 연동, MEL/감항 상태 확인, `§ 5.57` 외부 위험 통보)에 한해서만 간결하게 언급하고, 제조·MRO 단독 품질표준을 중심 주제로 삼지 않습니다.
 
 ## 2. 저작권 및 출처 원칙 (필수)
@@ -25,7 +26,7 @@ title: "문서번호: 핵심 주제 제목"
 date: 2026-12-14T02:00:00-05:00
 draft: false
 categories:
-  - "sms-data" # sms-data | qms-quality | ebt-cbta | cross-reference 중 택 1
+  - "sms-data" # sms-data | qms-quality | ebt-cbta | integration 중 택 1
 tags:
   - "ICAO"     # 또는 "FAA" / "IATA"
   - "SMS"      # 핵심 키워드 4~7개
@@ -49,7 +50,7 @@ TocOpen: true
    - 어떤 운항 데이터를 어떻게 수집·가공·보호하는가?
    - 지표(SPI/SPT, Exceedance, SOP 준수율, CAPA, OB Grading, IRR 등)를 실제 운항·훈련 의사결정에 어떻게 연결하는가?
    - `{{< callout type="insight" ... >}}`, `{{< callout type="qms" ... >}}`, `{{< callout type="ebt" ... >}}`, `{{< callout type="warning" ... >}}` 숏코드를 적재적소에 배치해 핵심 인사이트·운항 품질 연계·훈련 연계·현업 병목을 시각적으로 구분합니다.
-5. **관련 ICAO · FAA · IATA 교차 참조 (Cross-Reference)**: 대응되는 타 기관 문서와의 공통점·차이점 요약표.
+5. **관련 ICAO · FAA · IATA 교차 참조 (Cross-Reference)**: 대응되는 타 기관 문서와의 공통점·차이점 요약표를 **각 개별 문서 글 안에서 직접 제공**합니다. (독립 비교 전용 글이 아니라 해당 문서를 읽는 즉시 상호 대조할 수 있게 구성)
 6. **참고 문서 및 안내 (References)**: 공식 문서명, 문서번호, 본 글이 공식 원문의 학습 요약본임을 명시하는 안내 문구.
 
 ## 5. Mermaid 다이어그램 작성 규칙
