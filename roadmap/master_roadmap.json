@@ -1,6 +1,6 @@
 {
-  "version": "1.2",
-  "description": "운항 부문(Flight Operations) 중심 데이터 기반 안전관리(SMS/FDAP/FOQA/Safety Intelligence), 운항 품질경영(Flight Ops QA/IEP/SOP/IOSA), EBT/CBTA/AQP 핵심 ICAO·FAA·IATA 마스터 로드맵",
+  "version": "2.0",
+  "description": "운항 부문(Flight Operations) 중심 데이터 기반 안전관리(SMS/FDAP/FOQA/Safety Intelligence), 운항 품질경영(Flight Ops QA/IEP/SOP/IOSA), EBT/CBTA/AQP 및 운항 통합경영(IMS) 27편 완결형 레퍼런스 아카이브",
   "processed_gdrive_file_ids": [],
   "items": [
     {
@@ -41,9 +41,9 @@
       "focus": "운항본부 Internal Evaluation Program(IEP)의 독립적 감사 거버넌스, 운항 규정 적합성·프로세스 유효성 평가, Part 5 Safety Assurance(§ 5.71) 내부평가 데이터 연계 및 CAPA 추적",
       "source_channel": "gdrive_or_web",
       "requires_local_icao_pdf": false,
-      "status": "queued",
-      "published_file": "",
-      "published_at": ""
+      "status": "published",
+      "published_file": "content/posts/qms-quality/2026-12-14-faa-ac120-59b-iep.md",
+      "published_at": "2026-12-14T02:15:00-05:00"
     },
     {
       "id": "04-faa-ac120-71b-sop-pm",
@@ -55,9 +55,9 @@
       "focus": "조종실 표준운항절차(SOP) 설계 철학, PF/PM 역할 분담과 교차확인(Cross-check), 자동화 관리, 안정화 접근 기준 및 FOQA/IEP 절차 적합성 모니터링 연계",
       "source_channel": "gdrive_or_web",
       "requires_local_icao_pdf": false,
-      "status": "queued",
-      "published_file": "",
-      "published_at": ""
+      "status": "published",
+      "published_file": "content/posts/qms-quality/2026-12-14-faa-ac120-71b-sop-pm.md",
+      "published_at": "2026-12-14T02:30:00-05:00"
     },
     {
       "id": "05-faa-ac120-54a-aqp",
@@ -69,9 +69,9 @@
       "focus": "전통적 시간 기반 훈련 vs AQP 숙련도 기반 훈련, Job Task Analysis(JTA), Qualification Standards, LOE/SPOT 평가 데이터 수집 및 훈련 피드백 루프",
       "source_channel": "gdrive_or_web",
       "requires_local_icao_pdf": false,
-      "status": "queued",
-      "published_file": "",
-      "published_at": ""
+      "status": "published",
+      "published_file": "content/posts/ebt-cbta/2026-12-14-faa-ac120-54a-aqp.md",
+      "published_at": "2026-12-14T02:45:00-05:00"
     },
     {
       "id": "06-faa-ac120-66c-asap",
@@ -83,9 +83,9 @@
       "focus": "자발적 보고 데이터의 신뢰성 확보, Sole-Source 보호 조건, ERC 합의 기반 시정조치(Corrective Action), FOQA·SMS 데이터와의 연계",
       "source_channel": "gdrive_or_web",
       "requires_local_icao_pdf": false,
-      "status": "queued",
-      "published_file": "",
-      "published_at": ""
+      "status": "published",
+      "published_file": "content/posts/sms-data/2026-12-14-faa-ac120-66c-asap.md",
+      "published_at": "2026-12-14T03:00:00-05:00"
     },
     {
       "id": "07-faa-ac120-90-losa",
@@ -97,9 +97,9 @@
       "focus": "정상운항 중 조종실 관찰(Non-jeopardy Observation), TEM 프레임워크(Threats, Errors, Undesired Aircraft States), 행동지표 데이터와 EBT/AQP 연계",
       "source_channel": "gdrive_or_web",
       "requires_local_icao_pdf": false,
-      "status": "queued",
-      "published_file": "",
-      "published_at": ""
+      "status": "published",
+      "published_file": "content/posts/sms-data/2026-12-14-faa-ac120-90-losa.md",
+      "published_at": "2026-12-14T03:15:00-05:00"
     },
     {
       "id": "08-faa-asias-order8000-369c",
@@ -111,9 +111,9 @@
       "focus": "FAA 내부 SMS 거버넌스, ASIAS(Aviation Safety Information Analysis and Sharing)의 민관 데이터 통합 분석(FOQA+ASAP+레이더+사고 DB) 및 예측적 위험 탐지",
       "source_channel": "gdrive_or_web",
       "requires_local_icao_pdf": false,
-      "status": "queued",
-      "published_file": "",
-      "published_at": ""
+      "status": "published",
+      "published_file": "content/posts/sms-data/2026-12-14-faa-order8000-369c-asias.md",
+      "published_at": "2026-12-14T03:30:00-05:00"
     },
     {
       "id": "09-icao-annex19-overview",
@@ -125,9 +125,9 @@
       "focus": "Annex 19 장별 구조, 국가안전프로그램(SSP)과 서비스제공자 SMS의 연계, Chapter 5 안전데이터 수집·처리시스템(SDCPS)과 부록(Appendix 3) 데이터 보호 원칙",
       "source_channel": "local_icao",
       "requires_local_icao_pdf": false,
-      "status": "queued",
-      "published_file": "",
-      "published_at": ""
+      "status": "published",
+      "published_file": "content/posts/sms-data/2026-12-14-icao-annex19-overview.md",
+      "published_at": "2026-12-14T03:45:00-05:00"
     },
     {
       "id": "10-icao-doc9859-part1-sms",
@@ -139,9 +139,9 @@
       "focus": "위험요인 식별(Reactive/Proactive), 위험도 평가 매트릭스 및 ALARP, 안전보증(SA)을 통한 통제수단 유효성 검증과 변화관리(MOC)",
       "source_channel": "local_icao",
       "requires_local_icao_pdf": false,
-      "status": "queued",
-      "published_file": "",
-      "published_at": ""
+      "status": "published",
+      "published_file": "content/posts/sms-data/2026-12-14-icao-doc9859-part1-sms.md",
+      "published_at": "2026-12-14T04:00:00-05:00"
     },
     {
       "id": "11-icao-doc9859-part2-spi-data",
@@ -153,9 +153,9 @@
       "focus": "Lagging vs Leading SPI 설계, Alert Level(표준편차 기반 경보선)과 Target Level(SPT) 설정, 안전데이터→안전정보 변환 프로세스",
       "source_channel": "local_icao",
       "requires_local_icao_pdf": false,
-      "status": "queued",
-      "published_file": "",
-      "published_at": ""
+      "status": "published",
+      "published_file": "content/posts/sms-data/2026-12-14-icao-doc9859-part2-spi-data.md",
+      "published_at": "2026-12-14T04:15:00-05:00"
     },
     {
       "id": "12-icao-doc8335-ops-quality",
@@ -167,9 +167,9 @@
       "focus": "운항증명(AOC) 보유 항공사의 운항통제(Operational Control), 운항매뉴얼 체계, 운항 품질시스템(Quality System) 및 적합성 모니터링(Compliance Monitoring) 요건",
       "source_channel": "local_icao",
       "requires_local_icao_pdf": false,
-      "status": "queued",
-      "published_file": "",
-      "published_at": ""
+      "status": "published",
+      "published_file": "content/posts/qms-quality/2026-12-14-icao-doc8335-ops-quality.md",
+      "published_at": "2026-12-14T04:30:00-05:00"
     },
     {
       "id": "13-icao-doc9803-losa-ops-quality",
@@ -181,9 +181,9 @@
       "focus": "정상운항 조종실 관찰 프로토콜, 위협·오류관리(TEM) 데이터 기반 SOP 취약점 진단, FOQA 정량 데이터와의 교차 검증 및 운항 품질 개선 루프",
       "source_channel": "local_icao",
       "requires_local_icao_pdf": false,
-      "status": "queued",
-      "published_file": "",
-      "published_at": ""
+      "status": "published",
+      "published_file": "content/posts/qms-quality/2026-12-14-icao-doc9803-losa.md",
+      "published_at": "2026-12-14T04:45:00-05:00"
     },
     {
       "id": "14-iata-iosa-flt-org-qa",
@@ -195,9 +195,9 @@
       "focus": "IOSA Standards Manual(ISM)의 ORG 품질보증 거버넌스 및 FLT 1~7 운항표준·훈련·FDAP·LOSA·조종실 절차 감사 요건과 Risk-based IOSA 전환",
       "source_channel": "gdrive_or_web",
       "requires_local_icao_pdf": false,
-      "status": "queued",
-      "published_file": "",
-      "published_at": ""
+      "status": "published",
+      "published_file": "content/posts/qms-quality/2026-12-14-iata-iosa-flt-org-qa.md",
+      "published_at": "2026-12-14T05:00:00-05:00"
     },
     {
       "id": "15-icao-doc10000-fdap",
@@ -209,9 +209,9 @@
       "focus": "Annex 6 Part I 요구사항(27,000kg 초과 항공기), QAR/DAR 파라미터 품질관리, 이벤트 탐지 알고리즘 및 통계 분석, 비징벌적 합의서(FDAP Agreement)",
       "source_channel": "local_icao",
       "requires_local_icao_pdf": false,
-      "status": "queued",
-      "published_file": "",
-      "published_at": ""
+      "status": "published",
+      "published_file": "content/posts/sms-data/2026-12-14-icao-doc10000-fdap.md",
+      "published_at": "2026-12-14T05:15:00-05:00"
     },
     {
       "id": "16-icao-doc10159-safety-intelligence",
@@ -223,9 +223,9 @@
       "focus": "Safety Data → Safety Information → Safety Intelligence 성숙도 모델, 이종 데이터 융합(FDAP+보고서+감사+기상), 의사결정 지원 시각화 및 분석 거버넌스",
       "source_channel": "local_icao",
       "requires_local_icao_pdf": false,
-      "status": "queued",
-      "published_file": "",
-      "published_at": ""
+      "status": "published",
+      "published_file": "content/posts/sms-data/2026-12-14-icao-doc10159-safety-intelligence.md",
+      "published_at": "2026-12-14T05:30:00-05:00"
     },
     {
       "id": "17-icao-doc10151-human-performance",
@@ -237,9 +237,9 @@
       "focus": "인적오류를 결과(Symptom)로 보는 시스템 관점, 인적수행 5대 원칙, 데이터 분석 시 맥락(Context) 이해와 공정문화(Just Culture)",
       "source_channel": "local_icao",
       "requires_local_icao_pdf": false,
-      "status": "queued",
-      "published_file": "",
-      "published_at": ""
+      "status": "published",
+      "published_file": "content/posts/sms-data/2026-12-14-icao-doc10151-human-performance.md",
+      "published_at": "2026-12-14T05:45:00-05:00"
     },
     {
       "id": "18-icao-doc9868-pans-trg-cbta",
@@ -251,9 +251,9 @@
       "focus": "KSA(Knowledge, Skills, Attitudes) 정의, ICAO 조종사 핵심역량(Competencies)과 관찰가능행동(OBs), Adapted Competency Model(ACM) 설계, 평가자·교관 역량",
       "source_channel": "local_icao",
       "requires_local_icao_pdf": false,
-      "status": "queued",
-      "published_file": "",
-      "published_at": ""
+      "status": "published",
+      "published_file": "content/posts/ebt-cbta/2026-12-14-icao-doc9868-pans-trg-cbta.md",
+      "published_at": "2026-12-14T06:00:00-05:00"
     },
     {
       "id": "19-icao-doc9995-ebt-part1-foundations",
@@ -265,9 +265,9 @@
       "focus": "전통적 기동 반복 체크의 한계, 글로벌 사고·운항·훈련 데이터(Evidence) 도출 원리, Baseline EBT 3단계(EVAL / MT / SBT) 구조와 회복탄력성(Resilience) 훈련",
       "source_channel": "local_icao",
       "requires_local_icao_pdf": false,
-      "status": "queued",
-      "published_file": "",
-      "published_at": ""
+      "status": "published",
+      "published_file": "content/posts/ebt-cbta/2026-12-14-icao-doc9995-ebt-part1.md",
+      "published_at": "2026-12-14T06:15:00-05:00"
     },
     {
       "id": "20-icao-doc9995-ebt-part2-data-metrics",
@@ -279,9 +279,9 @@
       "focus": "OB 기반 1~5점 평가 체계(VENN 모델: How Many/How Often/Outcome), 교관 간 신뢰도(IRR: Inter-Rater Reliability) 통계 검증, EBT 평가 데이터와 SMS/FDAP 통합",
       "source_channel": "local_icao",
       "requires_local_icao_pdf": false,
-      "status": "queued",
-      "published_file": "",
-      "published_at": ""
+      "status": "published",
+      "published_file": "content/posts/ebt-cbta/2026-12-14-icao-doc9995-ebt-part2.md",
+      "published_at": "2026-12-14T06:30:00-05:00"
     },
     {
       "id": "21-icao-doc9941-cbta-methodology",
@@ -293,9 +293,9 @@
       "focus": "Analyze-Design-Develop-Implement-Evaluate(ADDIE) 기반 역량 훈련 설계, 훈련 요구 분석(TNA), 평가 도구 설계 및 데이터 기반 과정 개선",
       "source_channel": "local_icao",
       "requires_local_icao_pdf": false,
-      "status": "queued",
-      "published_file": "",
-      "published_at": ""
+      "status": "published",
+      "published_file": "content/posts/ebt-cbta/2026-12-14-icao-doc9941-cbta-methodology.md",
+      "published_at": "2026-12-14T06:45:00-05:00"
     },
     {
       "id": "22-icao-doc10011-uprt",
@@ -307,9 +307,9 @@
       "focus": "LOC-I(비행 중 조종력 상실) 사고 데이터 배경, 예방(Prevention) 중심 UPRT 설계, FSTD(모의비행장치) 충실도 한계와 교관 역량",
       "source_channel": "local_icao",
       "requires_local_icao_pdf": false,
-      "status": "queued",
-      "published_file": "",
-      "published_at": ""
+      "status": "published",
+      "published_file": "content/posts/ebt-cbta/2026-12-14-icao-doc10011-uprt.md",
+      "published_at": "2026-12-14T07:00:00-05:00"
     },
     {
       "id": "23-icao-annex1-annex6-training-links",
@@ -321,9 +321,9 @@
       "focus": "Annex 1의 MPL/CBTA 자격 기준, Annex 6 Part I의 정기훈련(EBT 대안 승인) 및 FDAP 의무 조항 정리",
       "source_channel": "local_icao",
       "requires_local_icao_pdf": false,
-      "status": "queued",
-      "published_file": "",
-      "published_at": ""
+      "status": "published",
+      "published_file": "content/posts/ebt-cbta/2026-12-14-icao-annex1-annex6-training-links.md",
+      "published_at": "2026-12-14T07:15:00-05:00"
     },
     {
       "id": "24-ims-flight-ops-qa-and-sms",
@@ -335,9 +335,9 @@
       "focus": "SOP 적합성 중심 운항 QA와 위험관리 중심 운항 SMS의 통합 조직·감사·CAPA 연계 및 운항본부 의사결정 거버넌스 설계",
       "source_channel": "synthesis",
       "requires_local_icao_pdf": false,
-      "status": "queued",
-      "published_file": "",
-      "published_at": ""
+      "status": "published",
+      "published_file": "content/posts/integration/2026-12-14-ims-flight-ops-qa-and-sms.md",
+      "published_at": "2026-12-14T07:30:00-05:00"
     },
     {
       "id": "25-ims-flight-data-fusion-pipeline",
@@ -349,9 +349,9 @@
       "focus": "정량 비행데이터(FOQA/FDAP)와 맥락·행동 데이터(ASAP·LOSA)를 공통 분류체계(Taxonomy)로 결합하고 비식별·신뢰 거버넌스를 유지하는 융합 아키텍처",
       "source_channel": "synthesis",
       "requires_local_icao_pdf": false,
-      "status": "queued",
-      "published_file": "",
-      "published_at": ""
+      "status": "published",
+      "published_file": "content/posts/integration/2026-12-14-ims-flight-data-fusion-pipeline.md",
+      "published_at": "2026-12-14T07:45:00-05:00"
     },
     {
       "id": "26-ims-safety-data-to-ebt-feedback-loop",
@@ -363,9 +363,9 @@
       "focus": "FOQA/LOSA/IEP에서 포착된 운항 취약점을 EBT/AQP 훈련 시나리오로 전환하고 OB 평가·IRR·후속 FOQA 추세로 통제 유효성을 검증하는 환류 체계",
       "source_channel": "synthesis",
       "requires_local_icao_pdf": false,
-      "status": "queued",
-      "published_file": "",
-      "published_at": ""
+      "status": "published",
+      "published_file": "content/posts/integration/2026-12-14-ims-safety-data-to-ebt-feedback-loop.md",
+      "published_at": "2026-12-14T08:00:00-05:00"
     },
     {
       "id": "27-ims-closed-loop-sqe-architecture",
@@ -377,9 +377,9 @@
       "focus": "운항본부 전체 데이터 파이프라인(수집·융합·위험평가·품질보증·EBT 훈련·성과평가)을 하나로 통합하는 엔드투엔드 SQE 레퍼런스 아키텍처",
       "source_channel": "synthesis",
       "requires_local_icao_pdf": false,
-      "status": "queued",
-      "published_file": "",
-      "published_at": ""
+      "status": "published",
+      "published_file": "content/posts/integration/2026-12-14-ims-closed-loop-sqe-architecture.md",
+      "published_at": "2026-12-14T08:15:00-05:00"
     }
   ]
 }
