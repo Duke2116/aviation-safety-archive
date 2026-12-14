@@ -1,0 +1,87 @@
+{{- $postCount := len (where site.RegularPages "Section" "posts") -}}
+{{- with site.Params.homeInfoParams -}}
+<section class="sqe-hero" aria-label="Archive Hero">
+  <div class="sqe-hero-inner">
+    <div class="sqe-eyebrow">
+      <span class="sqe-eyebrow-dot"></span>
+      <span>ICAO · FAA · IAQG INTELLIGENCE ARCHIVE</span>
+    </div>
+    <h1 class="sqe-hero-title">{{ .Title }}</h1>
+    <p class="sqe-hero-lead">{{ .Content | markdownify }}</p>
+    <div class="sqe-stats">
+      <div class="sqe-stat-item">
+        <span class="sqe-stat-val">{{ $postCount }} Posts</span>
+        <span class="sqe-stat-label">발행된 분석 · 해설 아카이브</span>
+      </div>
+      <div class="sqe-stat-item">
+        <span class="sqe-stat-val">4 Pillars</span>
+        <span class="sqe-stat-label">SMS · QMS · EBT/CBTA · IMS</span>
+      </div>
+      <div class="sqe-stat-item">
+        <span class="sqe-stat-val">2x / Week</span>
+        <span class="sqe-stat-label">화·금 정기 아카이브 업데이트</span>
+      </div>
+    </div>
+  </div>
+</section>
+{{- end -}}
+
+<section class="sqe-pillar-grid" aria-label="Core Domain Pillars">
+  <a class="sqe-pillar-card sms" href="{{ "categories/sms-data/" | relURL }}">
+    <div class="sqe-pillar-head">
+      <span class="sqe-pillar-badge">01 · Safety Data</span>
+      <span class="sqe-pillar-arrow">→</span>
+    </div>
+    <h2 class="sqe-pillar-title">데이터 기반 안전관리 (SMS · FDAP)</h2>
+    <p class="sqe-pillar-desc">비행자료(FOQA/FDAP), 자발적 보고(ASAP), 정상운항 감사(LOSA)를 Safety Intelligence로 연결하는 SMS 체계</p>
+    <div class="sqe-doc-chips">
+      <span class="sqe-doc-chip">Annex 19</span>
+      <span class="sqe-doc-chip">Doc 9859 · 10000 · 10159</span>
+      <span class="sqe-doc-chip">14 CFR Part 5</span>
+    </div>
+  </a>
+
+  <a class="sqe-pillar-card qms" href="{{ "categories/qms-quality/" | relURL }}">
+    <div class="sqe-pillar-head">
+      <span class="sqe-pillar-badge">02 · Quality Management</span>
+      <span class="sqe-pillar-arrow">→</span>
+    </div>
+    <h2 class="sqe-pillar-title">항공 품질경영 (QMS · IEP · AS9100)</h2>
+    <p class="sqe-pillar-desc">내부평가(IEP), 정비·운항 적합성 모니터링(Compliance Monitoring), 항공우주·MRO 품질시스템 표준</p>
+    <div class="sqe-doc-chips">
+      <span class="sqe-doc-chip">AC 120-59B</span>
+      <span class="sqe-doc-chip">AC 145-9A</span>
+      <span class="sqe-doc-chip">Doc 9760</span>
+      <span class="sqe-doc-chip">AS9100 · AS9110</span>
+    </div>
+  </a>
+
+  <a class="sqe-pillar-card ebt" href="{{ "categories/ebt-cbta/" | relURL }}">
+    <div class="sqe-pillar-head">
+      <span class="sqe-pillar-badge">03 · Training & Competency</span>
+      <span class="sqe-pillar-arrow">→</span>
+    </div>
+    <h2 class="sqe-pillar-title">역량·증거 기반 훈련 (EBT · CBTA)</h2>
+    <p class="sqe-pillar-desc">관찰가능행동(OB) 기반 역량 평가, 데이터 피드백 루프, 회복탄력성 및 AQP 숙련도 훈련 프레임워크</p>
+    <div class="sqe-doc-chips">
+      <span class="sqe-doc-chip">Doc 9995</span>
+      <span class="sqe-doc-chip">Doc 9868</span>
+      <span class="sqe-doc-chip">Doc 9941 · 10011</span>
+      <span class="sqe-doc-chip">AC 120-54A</span>
+    </div>
+  </a>
+
+  <a class="sqe-pillar-card ims" href="{{ "categories/cross-reference/" | relURL }}">
+    <div class="sqe-pillar-head">
+      <span class="sqe-pillar-badge">04 · Cross-Reference & IMS</span>
+      <span class="sqe-pillar-arrow">→</span>
+    </div>
+    <h2 class="sqe-pillar-title">ICAO vs FAA 비교 · 통합경영(IMS)</h2>
+    <p class="sqe-pillar-desc">SMS·QMS·EBT를 단일 폐루프(Closed-Loop) 데이터 아키텍처로 통합하는 규정 대조 및 설계 모델</p>
+    <div class="sqe-doc-chips">
+      <span class="sqe-doc-chip">SMS vs QMS</span>
+      <span class="sqe-doc-chip">FDAP vs FOQA</span>
+      <span class="sqe-doc-chip">EBT vs AQP</span>
+    </div>
+  </a>
+</section>

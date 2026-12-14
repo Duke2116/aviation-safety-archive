@@ -1,0 +1,19 @@
+{{- $type := .Get "type" | default "summary" -}}
+{{- $title := .Get "title" | default "" -}}
+{{- $icon := "📌" -}}
+{{- if eq $type "insight" -}}{{- $icon = "💡" -}}
+{{- else if eq $type "qms" -}}{{- $icon = "✅" -}}
+{{- else if eq $type "ebt" -}}{{- $icon = "🎯" -}}
+{{- else if eq $type "warning" -}}{{- $icon = "⚠️" -}}
+{{- end -}}
+<div class="sqe-callout sqe-callout-{{ $type }}">
+  {{- if $title }}
+  <div class="sqe-callout-header">
+    <span>{{ $icon }}</span>
+    <span>{{ $title }}</span>
+  </div>
+  {{- end }}
+  <div class="sqe-callout-body">
+    {{ .Inner | .Page.RenderString }}
+  </div>
+</div>

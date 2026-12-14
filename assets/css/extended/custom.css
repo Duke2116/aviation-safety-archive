@@ -1,0 +1,564 @@
+/* ==========================================================================
+   Aviation SQE Archive — Aerospace Editorial Design System
+   ========================================================================== */
+
+:root {
+  --theme: #f8fafc;
+  --entry: #ffffff;
+  --primary: #0f172a;
+  --secondary: #475569;
+  --tertiary: #e2e8f0;
+  --content: #1e293b;
+  --code-block-bg: #0f172a;
+  --code-bg: #eef2ff;
+  --border: #e2e8f0;
+
+  --main-width: 860px;
+  --nav-width: 1120px;
+  --radius: 14px;
+
+  --accent: #1d4ed8;
+  --accent-soft: rgba(29, 78, 216, 0.08);
+  --accent-cyan: #0284c7;
+  --accent-emerald: #047857;
+  --accent-violet: #6d28d9;
+  --accent-amber: #b45309;
+
+  --pillar-sms: #1d4ed8;
+  --pillar-qms: #047857;
+  --pillar-ebt: #6d28d9;
+  --pillar-ims: #0284c7;
+
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 10px 28px -8px rgba(15, 23, 42, 0.12), 0 4px 10px -4px rgba(15, 23, 42, 0.06);
+}
+
+.dark {
+  --theme: #0b1120;
+  --entry: #111827;
+  --primary: #f1f5f9;
+  --secondary: #94a3b8;
+  --tertiary: #1e293b;
+  --content: #e2e8f0;
+  --code-block-bg: #070b14;
+  --code-bg: #1e293b;
+  --border: #1e293b;
+
+  --accent: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.12);
+  --accent-cyan: #22d3ee;
+  --accent-emerald: #34d399;
+  --accent-violet: #a78bfa;
+  --accent-amber: #fbbf24;
+
+  --pillar-sms: #38bdf8;
+  --pillar-qms: #34d399;
+  --pillar-ebt: #a78bfa;
+  --pillar-ims: #22d3ee;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 12px 30px -8px rgba(0, 0, 0, 0.55);
+}
+
+/* Typography */
+body {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  letter-spacing: -0.012em;
+  line-height: 1.72;
+  background-color: var(--theme);
+  color: var(--content);
+}
+
+code,
+pre,
+.sqe-doc-chip,
+.sqe-eyebrow,
+.sqe-stat-val {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Sticky Glassmorphic Header */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(248, 250, 252, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.dark .header {
+  background: rgba(11, 17, 32, 0.84);
+}
+
+.logo a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.logo a::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+#menu a {
+  padding: 0.35rem 0.65rem;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+#menu a:hover {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+#menu a .active {
+  color: var(--accent);
+  font-weight: 700;
+  border-bottom: none;
+}
+
+/* ==========================================================================
+   Custom Aerospace Hero Banner
+   ========================================================================== */
+.sqe-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  padding: 2.35rem 2.25rem 2rem;
+  margin: 0.75rem 0 1.5rem;
+  background:
+    radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.24) 0%, transparent 45%),
+    radial-gradient(circle at 12% 92%, rgba(16, 185, 129, 0.14) 0%, transparent 40%),
+    linear-gradient(135deg, #071936 0%, #0f2d5c 55%, #0c4a6e 100%);
+  color: #f8fafc;
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  box-shadow: 0 18px 40px -16px rgba(7, 25, 54, 0.55);
+}
+
+.sqe-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(226, 232, 240, 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+  pointer-events: none;
+}
+
+.sqe-hero-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.sqe-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #7dd3fc;
+  margin-bottom: 1rem;
+}
+
+.sqe-eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
+}
+
+.sqe-hero-title {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.55rem, 3vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.sqe-hero-lead {
+  margin: 0 0 1.5rem;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: #cbd5e1;
+  max-width: 68ch;
+}
+
+.sqe-hero-lead strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.sqe-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.sqe-stat-item {
+  background: rgba(15, 23, 42, 0.36);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 12px;
+  padding: 0.75rem 0.95rem;
+}
+
+.sqe-stat-val {
+  display: block;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #38bdf8;
+  line-height: 1.3;
+}
+
+.sqe-stat-label {
+  display: block;
+  font-size: 0.78rem;
+  color: #cbd5e1;
+  margin-top: 0.15rem;
+}
+
+/* ==========================================================================
+   4-Pillar Cards Grid
+   ========================================================================== */
+.sqe-pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 2.25rem;
+}
+
+.sqe-pillar-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.3rem;
+  text-decoration: none !important;
+  color: var(--content);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.sqe-pillar-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.sqe-pillar-card.sms { border-top-color: var(--pillar-sms); }
+.sqe-pillar-card.qms { border-top-color: var(--pillar-qms); }
+.sqe-pillar-card.ebt { border-top-color: var(--pillar-ebt); }
+.sqe-pillar-card.ims { border-top-color: var(--pillar-ims); }
+
+.sqe-pillar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.sqe-pillar-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.6rem;
+  border-radius: 6px;
+}
+
+.sqe-pillar-card.sms .sqe-pillar-badge { background: rgba(29, 78, 216, 0.1); color: var(--pillar-sms); }
+.sqe-pillar-card.qms .sqe-pillar-badge { background: rgba(4, 120, 87, 0.1); color: var(--pillar-qms); }
+.sqe-pillar-card.ebt .sqe-pillar-badge { background: rgba(109, 40, 217, 0.1); color: var(--pillar-ebt); }
+.sqe-pillar-card.ims .sqe-pillar-badge { background: rgba(2, 132, 199, 0.1); color: var(--pillar-ims); }
+
+.sqe-pillar-arrow {
+  font-size: 0.95rem;
+  color: var(--secondary);
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.sqe-pillar-card:hover .sqe-pillar-arrow {
+  transform: translateX(3px);
+  color: var(--accent);
+}
+
+.sqe-pillar-title {
+  margin: 0.1rem 0 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1.35;
+}
+
+.sqe-pillar-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--secondary);
+  line-height: 1.55;
+}
+
+.sqe-doc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: auto;
+  padding-top: 0.35rem;
+}
+
+.sqe-doc-chip {
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 0.16rem 0.48rem;
+  border-radius: 6px;
+  background: var(--theme);
+  border: 1px solid var(--border);
+  color: var(--secondary);
+}
+
+/* ==========================================================================
+   Post List Cards (Enhanced PaperMod Entries)
+   ========================================================================== */
+.post-entry {
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.45rem 1.55rem;
+  background: var(--entry);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-left-color 0.18s ease;
+}
+
+.post-entry:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-left-color: var(--accent);
+}
+
+.entry-header h2 {
+  font-size: 1.28rem;
+  font-weight: 700;
+  line-height: 1.38;
+  letter-spacing: -0.015em;
+  color: var(--primary);
+}
+
+.entry-content {
+  font-size: 0.94rem;
+  color: var(--secondary);
+  line-height: 1.65;
+}
+
+.entry-footer {
+  font-size: 0.82rem;
+  color: var(--secondary);
+}
+
+/* ==========================================================================
+   Article Typography, Tables, TOC, Blockquotes
+   ========================================================================== */
+.post-title {
+  font-size: clamp(1.65rem, 3.2vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+}
+
+.post-content h2 {
+  margin-top: 2.4rem;
+  margin-bottom: 1rem;
+  padding: 0.15rem 0 0.45rem 0.85rem;
+  border-left: 4px solid var(--accent);
+  border-bottom: 1px solid var(--border);
+  font-size: 1.38rem;
+  font-weight: 750;
+  color: var(--primary);
+}
+
+.post-content h3 {
+  margin-top: 1.65rem;
+  margin-bottom: 0.65rem;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+}
+
+.post-content p,
+.post-content li {
+  font-size: 1rem;
+  line-height: 1.78;
+}
+
+.post-content blockquote {
+  margin: 1.35rem 0;
+  padding: 0.9rem 1.2rem;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 12px 12px 0;
+  color: var(--content);
+}
+
+.post-content table {
+  display: table;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 1.4rem 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  font-size: 0.92rem;
+}
+
+.post-content table thead th {
+  background: #0f2d5c;
+  color: #f8fafc;
+  font-weight: 600;
+  text-align: left;
+  padding: 0.72rem 0.9rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.dark .post-content table thead th {
+  background: #172554;
+  color: #f1f5f9;
+}
+
+.post-content table tbody td {
+  padding: 0.68rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.post-content table tbody tr:nth-child(even) {
+  background: rgba(148, 163, 184, 0.06);
+}
+
+.post-content table tbody tr:hover {
+  background: var(--accent-soft);
+}
+
+.post-content table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Table of Contents */
+.toc {
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent-cyan);
+  border-radius: 12px;
+  padding: 0.85rem 1.15rem;
+  margin-bottom: 1.8rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc details summary {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* ==========================================================================
+   Visual Callout Boxes (Shortcode: {{< callout >}})
+   ========================================================================== */
+.sqe-callout {
+  margin: 1.4rem 0;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  background: var(--entry);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.sqe-callout-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border-bottom: 1px solid var(--border);
+}
+
+.sqe-callout-body {
+  padding: 0.9rem 1.1rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.sqe-callout-body > :first-child { margin-top: 0; }
+.sqe-callout-body > :last-child { margin-bottom: 0; }
+
+.sqe-callout-summary { border-left-color: var(--pillar-sms); }
+.sqe-callout-summary .sqe-callout-header { background: rgba(29, 78, 216, 0.08); color: var(--pillar-sms); }
+
+.sqe-callout-insight { border-left-color: var(--pillar-ims); }
+.sqe-callout-insight .sqe-callout-header { background: rgba(2, 132, 199, 0.09); color: var(--pillar-ims); }
+
+.sqe-callout-qms { border-left-color: var(--pillar-qms); }
+.sqe-callout-qms .sqe-callout-header { background: rgba(4, 120, 87, 0.09); color: var(--pillar-qms); }
+
+.sqe-callout-ebt { border-left-color: var(--pillar-ebt); }
+.sqe-callout-ebt .sqe-callout-header { background: rgba(109, 40, 217, 0.09); color: var(--pillar-ebt); }
+
+.sqe-callout-warning { border-left-color: var(--accent-amber); }
+.sqe-callout-warning .sqe-callout-header { background: rgba(180, 83, 9, 0.1); color: var(--accent-amber); }
+
+/* ==========================================================================
+   Mermaid Diagram Container
+   ========================================================================== */
+pre.mermaid {
+  background: var(--entry) !important;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.35rem 1rem;
+  margin: 1.5rem 0;
+  box-shadow: var(--shadow-sm);
+  overflow-x: auto;
+  text-align: center;
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+@media (max-width: 768px) {
+  .sqe-hero {
+    padding: 1.6rem 1.25rem 1.4rem;
+  }
+  .sqe-stats {
+    grid-template-columns: 1fr;
+  }
+  .sqe-pillar-grid {
+    grid-template-columns: 1fr;
+  }
+  .post-entry {
+    padding: 1.15rem 1.15rem;
+  }
+}

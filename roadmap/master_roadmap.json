@@ -1,6 +1,6 @@
 {
-  "version": "1.0",
-  "description": "데이터 기반 항공안전관리(SMS/FDAP/FOQA/Safety Intelligence) 및 EBT/CBTA/AQP 핵심 ICAO·FAA 마스터 로드맵",
+  "version": "1.1",
+  "description": "데이터 기반 항공안전관리(SMS/FDAP/FOQA/Safety Intelligence), 품질경영(QMS/IEP/AS9100·AS9110), EBT/CBTA/AQP 핵심 ICAO·FAA·IAQG 마스터 로드맵",
   "processed_gdrive_file_ids": [],
   "items": [
     {
@@ -32,7 +32,35 @@
       "published_at": ""
     },
     {
-      "id": "03-faa-ac120-54a-aqp",
+      "id": "03-faa-ac120-59b-iep",
+      "phase": 1,
+      "category": "qms-quality",
+      "source_org": "FAA",
+      "doc_ref": "FAA AC 120-59B",
+      "title_ko": "FAA AC 120-59B (IEP): 내부평가 프로그램과 항공 품질보증(QA)·SMS 연계 실무",
+      "focus": "Internal Evaluation Program(IEP)의 독립적 감사 거버넌스, 규정 적합성·프로세스 유효성 평가, Part 5 Safety Assurance(§ 5.71) 내부 평가 데이터 연계 및 CAPA 추적",
+      "source_channel": "gdrive_or_web",
+      "requires_local_icao_pdf": false,
+      "status": "queued",
+      "published_file": "",
+      "published_at": ""
+    },
+    {
+      "id": "04-faa-ac145-9a-qcm",
+      "phase": 1,
+      "category": "qms-quality",
+      "source_org": "FAA",
+      "doc_ref": "FAA AC 145-9A",
+      "title_ko": "FAA AC 145-9A: Part 145 정비조직 품질관리매뉴얼(QCM)과 감항성 품질보증 체계",
+      "focus": "Repair Station Manual(RSM) 및 Quality Control Manual(QCM) 구조, 계측기 교정·입고검사·최종 감항확인(RTS) 데이터 관리와 인적오류 예방",
+      "source_channel": "gdrive_or_web",
+      "requires_local_icao_pdf": false,
+      "status": "queued",
+      "published_file": "",
+      "published_at": ""
+    },
+    {
+      "id": "05-faa-ac120-54a-aqp",
       "phase": 1,
       "category": "ebt-cbta",
       "source_org": "FAA",
@@ -46,7 +74,7 @@
       "published_at": ""
     },
     {
-      "id": "04-faa-ac120-66c-asap",
+      "id": "06-faa-ac120-66c-asap",
       "phase": 1,
       "category": "sms-data",
       "source_org": "FAA",
@@ -60,7 +88,7 @@
       "published_at": ""
     },
     {
-      "id": "05-faa-ac120-90-losa",
+      "id": "07-faa-ac120-90-losa",
       "phase": 1,
       "category": "sms-data",
       "source_org": "FAA",
@@ -74,7 +102,7 @@
       "published_at": ""
     },
     {
-      "id": "06-faa-asias-order8000-369c",
+      "id": "08-faa-asias-order8000-369c",
       "phase": 1,
       "category": "sms-data",
       "source_org": "FAA",
@@ -88,7 +116,7 @@
       "published_at": ""
     },
     {
-      "id": "07-icao-annex19-overview",
+      "id": "09-icao-annex19-overview",
       "phase": 2,
       "category": "sms-data",
       "source_org": "ICAO",
@@ -102,7 +130,7 @@
       "published_at": ""
     },
     {
-      "id": "08-icao-doc9859-part1-sms",
+      "id": "10-icao-doc9859-part1-sms",
       "phase": 2,
       "category": "sms-data",
       "source_org": "ICAO",
@@ -116,7 +144,7 @@
       "published_at": ""
     },
     {
-      "id": "09-icao-doc9859-part2-spi-data",
+      "id": "11-icao-doc9859-part2-spi-data",
       "phase": 2,
       "category": "sms-data",
       "source_org": "ICAO",
@@ -130,7 +158,49 @@
       "published_at": ""
     },
     {
-      "id": "10-icao-doc10000-fdap",
+      "id": "12-icao-doc9760-qms-airworthiness",
+      "phase": 2,
+      "category": "qms-quality",
+      "source_org": "ICAO",
+      "doc_ref": "ICAO Doc 9760 & Annex 6/8",
+      "title_ko": "ICAO Doc 9760 & Annex 6/8: 국제 항공감항·운항 품질시스템(QMS)과 Compliance Monitoring",
+      "focus": "감항성 유지(Continuing Airworthiness) 품질시스템 요건, Annex 6 운항·정비 품질보증 체계, 적합성 모니터링(Compliance Monitoring)과 시정조치 데이터 관리",
+      "source_channel": "local_icao",
+      "requires_local_icao_pdf": false,
+      "status": "queued",
+      "published_file": "",
+      "published_at": ""
+    },
+    {
+      "id": "13-iaqg-as9100-qms",
+      "phase": 2,
+      "category": "qms-quality",
+      "source_org": "IAQG",
+      "doc_ref": "IAQG AS9100",
+      "title_ko": "IAQG AS9100: ISO 9001 기반 항공우주 설계·제조 품질경영시스템과 리스크 기반 사고",
+      "focus": "PDCA 사이클과 프로세스 접근법, 항공특화 요구사항(형상관리·모조품 방지·제품안전·인적요인·OTD/품질 KPI 데이터 분석)",
+      "source_channel": "gdrive_or_web",
+      "requires_local_icao_pdf": false,
+      "status": "queued",
+      "published_file": "",
+      "published_at": ""
+    },
+    {
+      "id": "14-iaqg-as9110-mro-qms",
+      "phase": 2,
+      "category": "qms-quality",
+      "source_org": "IAQG",
+      "doc_ref": "IAQG AS9110",
+      "title_ko": "IAQG AS9110: 항공정비(MRO) 조직 품질경영시스템과 감항 적합성 데이터 관리",
+      "focus": "AS9100 기반 MRO 특화 요건(정비인력 자격·감항기준·작업지시 추적성·인적오류 관리), 품질 부적합 데이터와 SMS 정비위험관리 연계",
+      "source_channel": "gdrive_or_web",
+      "requires_local_icao_pdf": false,
+      "status": "queued",
+      "published_file": "",
+      "published_at": ""
+    },
+    {
+      "id": "15-icao-doc10000-fdap",
       "phase": 2,
       "category": "sms-data",
       "source_org": "ICAO",
@@ -144,7 +214,7 @@
       "published_at": ""
     },
     {
-      "id": "11-icao-doc10159-safety-intelligence",
+      "id": "16-icao-doc10159-safety-intelligence",
       "phase": 2,
       "category": "sms-data",
       "source_org": "ICAO",
@@ -158,7 +228,7 @@
       "published_at": ""
     },
     {
-      "id": "12-icao-doc10151-human-performance",
+      "id": "17-icao-doc10151-human-performance",
       "phase": 2,
       "category": "sms-data",
       "source_org": "ICAO",
@@ -172,7 +242,7 @@
       "published_at": ""
     },
     {
-      "id": "13-icao-doc9868-pans-trg-cbta",
+      "id": "18-icao-doc9868-pans-trg-cbta",
       "phase": 3,
       "category": "ebt-cbta",
       "source_org": "ICAO",
@@ -186,7 +256,7 @@
       "published_at": ""
     },
     {
-      "id": "14-icao-doc9995-ebt-part1-foundations",
+      "id": "19-icao-doc9995-ebt-part1-foundations",
       "phase": 3,
       "category": "ebt-cbta",
       "source_org": "ICAO",
@@ -200,7 +270,7 @@
       "published_at": ""
     },
     {
-      "id": "15-icao-doc9995-ebt-part2-data-metrics",
+      "id": "20-icao-doc9995-ebt-part2-data-metrics",
       "phase": 3,
       "category": "ebt-cbta",
       "source_org": "ICAO",
@@ -214,7 +284,7 @@
       "published_at": ""
     },
     {
-      "id": "16-icao-doc9941-cbta-methodology",
+      "id": "21-icao-doc9941-cbta-methodology",
       "phase": 3,
       "category": "ebt-cbta",
       "source_org": "ICAO",
@@ -228,7 +298,7 @@
       "published_at": ""
     },
     {
-      "id": "17-icao-doc10011-uprt",
+      "id": "22-icao-doc10011-uprt",
       "phase": 3,
       "category": "ebt-cbta",
       "source_org": "ICAO",
@@ -242,7 +312,7 @@
       "published_at": ""
     },
     {
-      "id": "18-icao-annex1-annex6-training-links",
+      "id": "23-icao-annex1-annex6-training-links",
       "phase": 3,
       "category": "ebt-cbta",
       "source_org": "ICAO",
@@ -256,7 +326,7 @@
       "published_at": ""
     },
     {
-      "id": "19-compare-sms-annex19-vs-part5",
+      "id": "24-compare-sms-annex19-vs-part5",
       "phase": 4,
       "category": "cross-reference",
       "source_org": "ICAO & FAA",
@@ -270,7 +340,21 @@
       "published_at": ""
     },
     {
-      "id": "20-compare-fdap-vs-foqa",
+      "id": "25-compare-qms-vs-sms-ims",
+      "phase": 4,
+      "category": "cross-reference",
+      "source_org": "ICAO · FAA · IAQG",
+      "doc_ref": "QMS (AS9100·AC 120-59B) vs SMS (Annex 19·Part 5)",
+      "title_ko": "[교차 비교] 항공 품질경영(QMS) vs 안전관리(SMS): 통합경영시스템(IMS) 설계 가이드",
+      "focus": "적합성(Compliance) 중심 QMS와 위험(Risk) 중심 SMS의 역할 분담, 내부평가(IEP)와 안전보증(SA) 감사 데이터 통합, 중복 업무 제거와 IMS 거버넌스",
+      "source_channel": "synthesis",
+      "requires_local_icao_pdf": false,
+      "status": "queued",
+      "published_file": "",
+      "published_at": ""
+    },
+    {
+      "id": "26-compare-fdap-vs-foqa",
       "phase": 4,
       "category": "cross-reference",
       "source_org": "ICAO & FAA",
@@ -284,7 +368,7 @@
       "published_at": ""
     },
     {
-      "id": "21-compare-ebt-cbta-vs-aqp",
+      "id": "27-compare-ebt-cbta-vs-aqp",
       "phase": 4,
       "category": "cross-reference",
       "source_org": "ICAO & FAA",
@@ -298,13 +382,13 @@
       "published_at": ""
     },
     {
-      "id": "22-closed-loop-data-safety-training-architecture",
+      "id": "28-closed-loop-data-safety-training-architecture",
       "phase": 4,
       "category": "cross-reference",
-      "source_org": "ICAO & FAA",
-      "doc_ref": "SMS + FDAP/FOQA + LOSA + EBT/AQP 통합 모델",
-      "title_ko": "[종합 아키텍처] 데이터 기반 폐루프(Closed-Loop) 항공안전·훈련 통합 시스템 설계",
-      "focus": "FDAP/FOQA·ASAP·LOSA·EBT 평가 데이터를 단일 안전 인텔리전스 파이프라인으로 통합해 훈련 커리큘럼과 SMS 위험관리를 자동 고도화하는 실무 모델",
+      "source_org": "ICAO · FAA · IAQG",
+      "doc_ref": "SMS + QMS/IEP + FDAP/FOQA + LOSA + EBT/AQP 통합 모델",
+      "title_ko": "[종합 아키텍처] 데이터 기반 폐루프(Closed-Loop) 항공안전·품질·훈련 통합 시스템 설계",
+      "focus": "FDAP/FOQA·ASAP·LOSA·QMS/IEP 감사·EBT 평가 데이터를 단일 안전·품질 인텔리전스 파이프라인으로 통합해 훈련 커리큘럼과 SMS/QMS 경영을 고도화하는 실무 모델",
       "source_channel": "synthesis",
       "requires_local_icao_pdf": false,
       "status": "queued",
