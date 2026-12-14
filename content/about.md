@@ -7,7 +7,7 @@ ShowToc: false
 ---
 
 {{< callout type="summary" title="Archive Mission — Flight Operations Safety · Quality · Competency" >}}
-**Aviation SQE Archive**는 국제민간항공기구(**ICAO**), 미국 연방항공청(**FAA**), 국제항공운송협회(**IATA IOSA**)의 규정을 중심으로 **운항 부문(Flight Operations) 데이터 기반 안전관리(SMS · FDAP/FOQA)**, **운항 품질경영(Flight Ops QA · IEP · SOP)**, 그리고 **역량·증거 기반 조종사 훈련(EBT · CBTA · AQP)**에 집중하는 전문 아카이브입니다. 전사적/타 부문(정비·제작 등) 연계 사항은 운항 안전과 직접 맞닿는 인터페이스 위주로만 간결하게 다룹니다.
+Aviation SQE Archive는 국제민간항공기구(ICAO), 미국 연방항공청(FAA), 국제항공운송협회(IATA IOSA)의 규정을 중심으로 운항 부문(Flight Operations) 데이터 기반 안전관리(SMS · FDAP/FOQA), 운항 품질경영(Flight Ops QA · IEP · SOP), 그리고 역량·증거 기반 조종사 훈련(EBT · CBTA · AQP)에 집중하는 전문 아카이브입니다. 전사적/타 부문(정비·제작 등) 연계 사항은 운항 안전과 직접 맞닿는 인터페이스 위주로만 간결하게 다룹니다.
 {{< /callout >}}
 
 ## 4대 핵심 영역 (Core Domain Pillars)
@@ -16,7 +16,7 @@ ShowToc: false
 
 ## 운항 부문 통합경영 (Flight Ops IMS: QA · SMS · EBT) 연결 구조
 
-실제 운항본부에서는 **운항 품질경영(Flight Ops QA: SOP·운항표준 준수와 내부평가 IEP)**, **운항 안전관리(SMS: 위험요인 식별·위험통제·안전보증)**, **조종사 훈련체계(EBT/CBTA: 데이터 기반 역량·회복탄력성 강화)**가 하나의 폐루프(Closed-Loop) 데이터 파이프라인으로 연결되어 움직입니다.
+실제 운항본부에서는 운항 품질경영(Flight Ops QA: SOP·운항표준 준수와 내부평가 IEP), 운항 안전관리(SMS: 위험요인 식별·위험통제·안전보증), 조종사 훈련체계(EBT/CBTA: 데이터 기반 역량·회복탄력성 강화)가 하나의 폐루프(Closed-Loop) 데이터 파이프라인으로 연결되어 움직입니다.
 
 ```mermaid
 flowchart LR
