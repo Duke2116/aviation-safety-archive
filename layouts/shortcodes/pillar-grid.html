@@ -1,11 +1,12 @@
+{{- $isEn := eq site.Language.Lang "en" -}}
 <div class="sqe-pillar-grid">
-  <a class="sqe-pillar-card sms" href="{{ "posts/sms-data/" | relURL }}">
+  <a class="sqe-pillar-card sms" href="{{ "posts/sms-data/" | relLangURL }}">
     <div class="sqe-pillar-head">
       <span class="sqe-pillar-badge">01 · Safety Data</span>
       <span class="sqe-pillar-arrow">→</span>
     </div>
-    <h3 class="sqe-pillar-title">데이터 기반 안전관리 (SMS · FDAP)</h3>
-    <p class="sqe-pillar-desc">ICAO Annex 19, Doc 9859/10000/10159 및 FAA Part 5, FOQA, ASAP, LOSA, ASIAS 정리</p>
+    <h3 class="sqe-pillar-title">{{ if $isEn }}Data-Driven Safety Management (SMS · FDAP){{ else }}데이터 기반 안전관리 (SMS · FDAP){{ end }}</h3>
+    <p class="sqe-pillar-desc">{{ if $isEn }}ICAO Annex 19, Doc 9859/10000/10159/10151 and FAA Part 5, FOQA, ASAP, LOSA, and ASIAS{{ else }}ICAO Annex 19, Doc 9859/10000/10159 및 FAA Part 5, FOQA, ASAP, LOSA, ASIAS 정리{{ end }}</p>
     <div class="sqe-doc-chips">
       <span class="sqe-doc-chip">Annex 19</span>
       <span class="sqe-doc-chip">Doc 9859 · 10000</span>
@@ -13,13 +14,13 @@
     </div>
   </a>
 
-  <a class="sqe-pillar-card qms" href="{{ "posts/qms-quality/" | relURL }}">
+  <a class="sqe-pillar-card qms" href="{{ "posts/qms-quality/" | relLangURL }}">
     <div class="sqe-pillar-head">
       <span class="sqe-pillar-badge">02 · Flight Ops Quality</span>
       <span class="sqe-pillar-arrow">→</span>
     </div>
-    <h3 class="sqe-pillar-title">운항 품질경영 (Flight Ops QA · IEP · SOP)</h3>
-    <p class="sqe-pillar-desc">FAA AC 120-59B(IEP), AC 120-71B(SOP·PM), ICAO Doc 8335·9803(LOSA), IATA IOSA FLT 정리</p>
+    <h3 class="sqe-pillar-title">{{ if $isEn }}Flight Ops Quality Management (QA · IEP · SOP){{ else }}운항 품질경영 (Flight Ops QA · IEP · SOP){{ end }}</h3>
+    <p class="sqe-pillar-desc">{{ if $isEn }}FAA AC 120-59B (IEP), AC 120-71B (SOP·PM), ICAO Doc 8335·9803 (LOSA), and IATA IOSA FLT{{ else }}FAA AC 120-59B(IEP), AC 120-71B(SOP·PM), ICAO Doc 8335·9803(LOSA), IATA IOSA FLT 정리{{ end }}</p>
     <div class="sqe-doc-chips">
       <span class="sqe-doc-chip">AC 120-59B</span>
       <span class="sqe-doc-chip">AC 120-71B</span>
@@ -27,13 +28,13 @@
     </div>
   </a>
 
-  <a class="sqe-pillar-card ebt" href="{{ "posts/ebt-cbta/" | relURL }}">
+  <a class="sqe-pillar-card ebt" href="{{ "posts/ebt-cbta/" | relLangURL }}">
     <div class="sqe-pillar-head">
-      <span class="sqe-pillar-badge">03 · Training & Competency</span>
+      <span class="sqe-pillar-badge">03 · Training &amp; Competency</span>
       <span class="sqe-pillar-arrow">→</span>
     </div>
-    <h3 class="sqe-pillar-title">역량·증거 기반 훈련 (EBT · CBTA)</h3>
-    <p class="sqe-pillar-desc">ICAO Doc 9995(EBT), Doc 9868(PANS-TRG), Doc 9941/10011 및 FAA AC 120-54A(AQP)</p>
+    <h3 class="sqe-pillar-title">{{ if $isEn }}Evidence- &amp; Competency-Based Training (EBT · CBTA){{ else }}역량·증거 기반 훈련 (EBT · CBTA){{ end }}</h3>
+    <p class="sqe-pillar-desc">{{ if $isEn }}ICAO Doc 9995 (EBT), Doc 9868 (PANS-TRG), Doc 9941/10011, and FAA AC 120-54A (AQP){{ else }}ICAO Doc 9995(EBT), Doc 9868(PANS-TRG), Doc 9941/10011 및 FAA AC 120-54A(AQP){{ end }}</p>
     <div class="sqe-doc-chips">
       <span class="sqe-doc-chip">Doc 9995</span>
       <span class="sqe-doc-chip">Doc 9868</span>
@@ -41,13 +42,13 @@
     </div>
   </a>
 
-  <a class="sqe-pillar-card ims" href="{{ "posts/integration/" | relURL }}">
+  <a class="sqe-pillar-card ims" href="{{ "posts/integration/" | relLangURL }}">
     <div class="sqe-pillar-head">
       <span class="sqe-pillar-badge">04 · Integrated Ops (IMS)</span>
       <span class="sqe-pillar-arrow">→</span>
     </div>
-    <h3 class="sqe-pillar-title">운항 통합경영 (IMS · 폐루프 아키텍처)</h3>
-    <p class="sqe-pillar-desc">운항 SMS·운항 QA(IEP)·FOQA/LOSA·EBT 데이터를 단일 폐루프 파이프라인으로 통합하는 운영 설계</p>
+    <h3 class="sqe-pillar-title">{{ if $isEn }}Integrated Flight Ops Management (IMS · Closed-Loop){{ else }}운항 통합경영 (IMS · 폐루프 아키텍처){{ end }}</h3>
+    <p class="sqe-pillar-desc">{{ if $isEn }}Operational architecture unifying Flight Ops SMS, QA (IEP), FOQA/LOSA, and EBT into a closed-loop pipeline{{ else }}운항 SMS·운항 QA(IEP)·FOQA/LOSA·EBT 데이터를 단일 폐루프 파이프라인으로 통합하는 운영 설계{{ end }}</p>
     <div class="sqe-doc-chips">
       <span class="sqe-doc-chip">Ops QA + SMS</span>
       <span class="sqe-doc-chip">Data Fusion</span>

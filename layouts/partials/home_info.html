@@ -1,3 +1,4 @@
+{{- $isEn := eq site.Language.Lang "en" -}}
 {{- $postCount := len (where site.RegularPages "Section" "posts") -}}
 {{- with site.Params.homeInfoParams -}}
 <section class="sqe-hero" aria-label="Archive Hero">
@@ -11,7 +12,7 @@
     <div class="sqe-stats">
       <div class="sqe-stat-item">
         <span class="sqe-stat-val">{{ $postCount }} Guides</span>
-        <span class="sqe-stat-label">27편 전 권 완간 · 즉시 활용 가이드</span>
+        <span class="sqe-stat-label">{{ if $isEn }}Complete {{ $postCount }}-Guide Reference Series{{ else }}{{ $postCount }}편 전 권 완간 · 즉시 활용 가이드{{ end }}</span>
       </div>
       <div class="sqe-stat-item">
         <span class="sqe-stat-val">4 Pillars</span>
@@ -19,7 +20,7 @@
       </div>
       <div class="sqe-stat-item">
         <span class="sqe-stat-val">Complete</span>
-        <span class="sqe-stat-label">실무자 · 학습자용 완성형 레퍼런스</span>
+        <span class="sqe-stat-label">{{ if $isEn }}Ready-to-Use Reference for Pilots &amp; Practitioners{{ else }}실무자 · 학습자용 완성형 레퍼런스{{ end }}</span>
       </div>
     </div>
   </div>
@@ -27,13 +28,13 @@
 {{- end -}}
 
 <section class="sqe-pillar-grid" aria-label="Core Domain Pillars">
-  <a class="sqe-pillar-card sms" href="{{ "posts/sms-data/" | relURL }}">
+  <a class="sqe-pillar-card sms" href="{{ "posts/sms-data/" | relLangURL }}">
     <div class="sqe-pillar-head">
       <span class="sqe-pillar-badge">01 · Safety Data</span>
       <span class="sqe-pillar-arrow">→</span>
     </div>
-    <h2 class="sqe-pillar-title">데이터 기반 안전관리 (SMS · FDAP)</h2>
-    <p class="sqe-pillar-desc">비행자료(FOQA/FDAP), 자발적 보고(ASAP), 정상운항 감사(LOSA)를 Safety Intelligence로 연결하는 SMS 체계</p>
+    <h2 class="sqe-pillar-title">{{ if $isEn }}Data-Driven Safety Management (SMS · FDAP){{ else }}데이터 기반 안전관리 (SMS · FDAP){{ end }}</h2>
+    <p class="sqe-pillar-desc">{{ if $isEn }}Connecting flight data (FOQA/FDAP), voluntary reporting (ASAP), and normal operations audits (LOSA) into actionable Safety Intelligence{{ else }}비행자료(FOQA/FDAP), 자발적 보고(ASAP), 정상운항 감사(LOSA)를 Safety Intelligence로 연결하는 SMS 체계{{ end }}</p>
     <div class="sqe-doc-chips">
       <span class="sqe-doc-chip">Annex 19</span>
       <span class="sqe-doc-chip">Doc 9859 · 10000 · 10159</span>
@@ -41,13 +42,13 @@
     </div>
   </a>
 
-  <a class="sqe-pillar-card qms" href="{{ "posts/qms-quality/" | relURL }}">
+  <a class="sqe-pillar-card qms" href="{{ "posts/qms-quality/" | relLangURL }}">
     <div class="sqe-pillar-head">
       <span class="sqe-pillar-badge">02 · Flight Ops Quality</span>
       <span class="sqe-pillar-arrow">→</span>
     </div>
-    <h2 class="sqe-pillar-title">운항 품질경영 (Flight Ops QA · IEP · SOP)</h2>
-    <p class="sqe-pillar-desc">운항 부문 내부평가(IEP), 조종실 SOP·Pilot Monitoring 표준화, 적합성 모니터링 및 IOSA 운항 감사 기준</p>
+    <h2 class="sqe-pillar-title">{{ if $isEn }}Flight Ops Quality Management (QA · IEP · SOP){{ else }}운항 품질경영 (Flight Ops QA · IEP · SOP){{ end }}</h2>
+    <p class="sqe-pillar-desc">{{ if $isEn }}Flight Ops Internal Evaluation Program (IEP), cockpit SOP &amp; Pilot Monitoring standardization, compliance monitoring, and IOSA FLT auditing{{ else }}운항 부문 내부평가(IEP), 조종실 SOP·Pilot Monitoring 표준화, 적합성 모니터링 및 IOSA 운항 감사 기준{{ end }}</p>
     <div class="sqe-doc-chips">
       <span class="sqe-doc-chip">AC 120-59B</span>
       <span class="sqe-doc-chip">AC 120-71B</span>
@@ -56,13 +57,13 @@
     </div>
   </a>
 
-  <a class="sqe-pillar-card ebt" href="{{ "posts/ebt-cbta/" | relURL }}">
+  <a class="sqe-pillar-card ebt" href="{{ "posts/ebt-cbta/" | relLangURL }}">
     <div class="sqe-pillar-head">
-      <span class="sqe-pillar-badge">03 · Training & Competency</span>
+      <span class="sqe-pillar-badge">03 · Training &amp; Competency</span>
       <span class="sqe-pillar-arrow">→</span>
     </div>
-    <h2 class="sqe-pillar-title">역량·증거 기반 훈련 (EBT · CBTA)</h2>
-    <p class="sqe-pillar-desc">관찰가능행동(OB) 기반 역량 평가, 데이터 피드백 루프, 회복탄력성 및 AQP 숙련도 훈련 프레임워크</p>
+    <h2 class="sqe-pillar-title">{{ if $isEn }}Evidence- &amp; Competency-Based Training (EBT · CBTA){{ else }}역량·증거 기반 훈련 (EBT · CBTA){{ end }}</h2>
+    <p class="sqe-pillar-desc">{{ if $isEn }}Observable Behaviour (OB) competency assessment, training data feedback loops, resilience-based training, and AQP proficiency frameworks{{ else }}관찰가능행동(OB) 기반 역량 평가, 데이터 피드백 루프, 회복탄력성 및 AQP 숙련도 훈련 프레임워크{{ end }}</p>
     <div class="sqe-doc-chips">
       <span class="sqe-doc-chip">Doc 9995</span>
       <span class="sqe-doc-chip">Doc 9868</span>
@@ -71,13 +72,13 @@
     </div>
   </a>
 
-  <a class="sqe-pillar-card ims" href="{{ "posts/integration/" | relURL }}">
+  <a class="sqe-pillar-card ims" href="{{ "posts/integration/" | relLangURL }}">
     <div class="sqe-pillar-head">
       <span class="sqe-pillar-badge">04 · Integrated Ops (IMS)</span>
       <span class="sqe-pillar-arrow">→</span>
     </div>
-    <h2 class="sqe-pillar-title">운항 통합경영 (IMS · 폐루프 아키텍처)</h2>
-    <p class="sqe-pillar-desc">운항 SMS·운항 QA(IEP)·FOQA/LOSA·EBT 데이터를 단일 폐루프 파이프라인으로 통합하는 운영 설계</p>
+    <h2 class="sqe-pillar-title">{{ if $isEn }}Integrated Flight Ops Management (IMS · Closed-Loop){{ else }}운항 통합경영 (IMS · 폐루프 아키텍처){{ end }}</h2>
+    <p class="sqe-pillar-desc">{{ if $isEn }}Operational architecture unifying Flight Ops SMS, QA (IEP), FOQA/LOSA, and EBT into a single closed-loop data pipeline{{ else }}운항 SMS·운항 QA(IEP)·FOQA/LOSA·EBT 데이터를 단일 폐루프 파이프라인으로 통합하는 운영 설계{{ end }}</p>
     <div class="sqe-doc-chips">
       <span class="sqe-doc-chip">Ops QA + SMS</span>
       <span class="sqe-doc-chip">Data Fusion</span>

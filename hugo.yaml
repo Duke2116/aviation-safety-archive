@@ -1,6 +1,6 @@
 baseURL: "https://Duke2116.github.io/aviation-safety-archive/"
-locale: "ko-kr"
 defaultContentLanguage: "ko"
+defaultContentLanguageInSubdir: false
 title: "Aviation SQE Archive"
 theme: "PaperMod"
 pagination:
@@ -18,12 +18,13 @@ outputs:
 params:
   env: production
   title: "Aviation Safety, Quality & EBT Archive"
-  description: "ICAO · FAA 기반 운항 부문 데이터 안전관리(SMS·FDAP/FOQA), 운항 품질경영(QA·IEP·SOP), EBT/CBTA 아카이브"
   author: "Aviation SQE Archive"
   label:
     text: "Aviation SQE Archive"
   DateFormat: "2006-01-02"
   defaultTheme: auto
+  displayFullLangName: true
+  disableLangToggle: false
   ShowReadingTime: true
   ShowShareButtons: false
   ShowPostNavLinks: true
@@ -35,14 +36,6 @@ params:
   UseHugoToc: true
   comments: false
 
-  homeInfoParams:
-    Title: "Flight Ops Safety, Quality & EBT Archive"
-    Content: >
-      ICAO Annex/Doc · FAA 규정(14 CFR, AC, Order) · IATA IOSA를 기반으로
-      운항 부문 데이터 기반 안전관리(SMS·FDAP/FOQA), 운항 품질경영(Flight Ops QA·IEP·SOP),
-      역량·증거 기반 조종사 훈련(EBT·CBTA·AQP), 그리고 운항 통합경영(IMS)을 한곳에 집대성한
-      실무자 · 학습자용 완성형 레퍼런스 아카이브입니다.
-
   fuseOpts:
     isCaseSensitive: false
     shouldSort: true
@@ -52,36 +45,97 @@ params:
     minMatchCharLength: 0
     keys: ["title", "permalink", "summary", "content"]
 
-menu:
-  main:
-    - identifier: about
-      name: "소개"
-      url: "/about/"
-      weight: 5
-    - identifier: nav-sms-data
-      name: "데이터 안전관리"
-      url: "/posts/sms-data/"
-      weight: 10
-    - identifier: nav-qms-quality
-      name: "운항 품질경영"
-      url: "/posts/qms-quality/"
-      weight: 20
-    - identifier: nav-ebt-cbta
-      name: "EBT · CBTA"
-      url: "/posts/ebt-cbta/"
-      weight: 30
-    - identifier: nav-integration
-      name: "운항 통합(IMS)"
-      url: "/posts/integration/"
-      weight: 40
-    - identifier: archives
-      name: "아카이브"
-      url: "/archives/"
-      weight: 50
-    - identifier: search
-      name: "검색"
-      url: "/search/"
-      weight: 60
+languages:
+  ko:
+    weight: 1
+    label: "한국어"
+    locale: "ko-kr"
+    title: "Aviation SQE Archive"
+    params:
+      description: "ICAO · FAA 기반 운항 부문 데이터 안전관리(SMS·FDAP/FOQA), 운항 품질경영(QA·IEP·SOP), EBT/CBTA 아카이브"
+      homeInfoParams:
+        Title: "Flight Ops Safety, Quality & EBT Archive"
+        Content: >
+          ICAO Annex/Doc · FAA 규정(14 CFR, AC, Order) · IATA IOSA를 기반으로
+          운항 부문 데이터 기반 안전관리(SMS·FDAP/FOQA), 운항 품질경영(Flight Ops QA·IEP·SOP),
+          역량·증거 기반 조종사 훈련(EBT·CBTA·AQP), 그리고 운항 통합경영(IMS)을 한곳에 집대성한
+          실무자 · 학습자용 완성형 레퍼런스 아카이브입니다.
+    menu:
+      main:
+        - identifier: about
+          name: "소개"
+          url: "/about/"
+          weight: 5
+        - identifier: nav-sms-data
+          name: "데이터 안전관리"
+          url: "/posts/sms-data/"
+          weight: 10
+        - identifier: nav-qms-quality
+          name: "운항 품질경영"
+          url: "/posts/qms-quality/"
+          weight: 20
+        - identifier: nav-ebt-cbta
+          name: "EBT · CBTA"
+          url: "/posts/ebt-cbta/"
+          weight: 30
+        - identifier: nav-integration
+          name: "운항 통합(IMS)"
+          url: "/posts/integration/"
+          weight: 40
+        - identifier: archives
+          name: "아카이브"
+          url: "/archives/"
+          weight: 50
+        - identifier: search
+          name: "검색"
+          url: "/search/"
+          weight: 60
+
+  en:
+    weight: 2
+    label: "English"
+    locale: "en-us"
+    title: "Aviation SQE Archive"
+    params:
+      description: "Complete Flight Operations reference archive covering ICAO · FAA data-driven SMS (FOQA/FDAP, ASAP, LOSA), Flight Ops Quality Management (IEP, SOP, IOSA), EBT/CBTA/AQP, and Integrated Management Systems (IMS)."
+      homeInfoParams:
+        Title: "Flight Ops Safety, Quality & EBT Archive"
+        Content: >
+          A complete 27-guide digital reference archive built on ICAO Annexes & Docs,
+          FAA regulations (14 CFR, AC, Order), and IATA IOSA standards — organizing Flight Operations
+          data-driven SMS (FDAP/FOQA, ASAP, LOSA), Flight Ops Quality Assurance (IEP, SOP, PM),
+          Evidence- & Competency-Based Pilot Training (EBT, CBTA, AQP), and Integrated Management
+          Systems (IMS) for aspiring pilots and aviation professionals.
+    menu:
+      main:
+        - identifier: about
+          name: "About"
+          url: "/about/"
+          weight: 5
+        - identifier: nav-sms-data
+          name: "Safety Data (SMS)"
+          url: "/posts/sms-data/"
+          weight: 10
+        - identifier: nav-qms-quality
+          name: "Flight Ops QA"
+          url: "/posts/qms-quality/"
+          weight: 20
+        - identifier: nav-ebt-cbta
+          name: "EBT · CBTA"
+          url: "/posts/ebt-cbta/"
+          weight: 30
+        - identifier: nav-integration
+          name: "Ops IMS"
+          url: "/posts/integration/"
+          weight: 40
+        - identifier: archives
+          name: "Archives"
+          url: "/archives/"
+          weight: 50
+        - identifier: search
+          name: "Search"
+          url: "/search/"
+          weight: 60
 
 markup:
   goldmark:

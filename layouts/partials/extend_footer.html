@@ -1,5 +1,23 @@
 <script>
   (function () {
+    // 0. Upgrade header .lang-menu links to switch directly to the same page's translation
+    const altLinks = {};
+    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => {
+      const lang = (el.getAttribute('hreflang') || '').toLowerCase();
+      const href = el.getAttribute('href');
+      if (lang && href && lang !== 'x-default') {
+        altLinks[lang.split('-')[0]] = href;
+      }
+    });
+    document.querySelectorAll('.lang-menu a').forEach((a) => {
+      const href = a.getAttribute('href') || '';
+      const label = (a.textContent || '').trim().toLowerCase();
+      const targetLang = (href.includes('/en/') || label.includes('english')) ? 'en' : 'ko';
+      if (altLinks[targetLang]) {
+        a.setAttribute('href', altLinks[targetLang]);
+      }
+    });
+
     // 1. Ensure .top-link appears reliably after scrolling 300px
     const topLink = document.getElementById('top-link');
     if (topLink) {
@@ -79,6 +97,25 @@
 <script type="module">
   import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
 
+  const isEnDoc = (document.documentElement.lang || '').toLowerCase().startsWith('en');
+  const txt = isEnDoc
+    ? {
+        modalHint: 'DIAGRAM · Fullscreen View',
+        cardHint: 'DIAGRAM · Scroll · Zoom',
+        zoomOut: 'Zoom out',
+        zoomIn: 'Zoom in',
+        fullscreen: 'Fullscreen',
+        closeEsc: 'Close (ESC)'
+      }
+    : {
+        modalHint: 'DIAGRAM · 전체화면 확대 보기',
+        cardHint: 'DIAGRAM · 좌우 스크롤 · 확대 보기',
+        zoomOut: '축소',
+        zoomIn: '확대',
+        fullscreen: '전체화면',
+        closeEsc: '닫기 (ESC)'
+      };
+
   const blocks = Array.from(document.querySelectorAll('pre.mermaid'));
   if (blocks.length > 0) {
     // Build shared Fullscreen Modal once
@@ -96,12 +133,12 @@
       modal.innerHTML = `
         <div class="sqe-diagram-modal-dialog">
           <div class="sqe-diagram-toolbar">
-            <span class="sqe-diagram-hint">DIAGRAM · 전체화면 확대 보기</span>
+            <span class="sqe-diagram-hint">${txt.modalHint}</span>
             <div class="sqe-diagram-actions">
-              <button type="button" class="sqe-diagram-btn" data-modal-act="out" aria-label="축소">−</button>
+              <button type="button" class="sqe-diagram-btn" data-modal-act="out" aria-label="${txt.zoomOut}">−</button>
               <button type="button" class="sqe-diagram-btn" data-modal-act="reset">100%</button>
-              <button type="button" class="sqe-diagram-btn" data-modal-act="in" aria-label="확대">+</button>
-              <button type="button" class="sqe-diagram-btn sqe-diagram-btn-primary" data-modal-act="close">닫기 (ESC)</button>
+              <button type="button" class="sqe-diagram-btn" data-modal-act="in" aria-label="${txt.zoomIn}">+</button>
+              <button type="button" class="sqe-diagram-btn sqe-diagram-btn-primary" data-modal-act="close">${txt.closeEsc}</button>
             </div>
           </div>
           <div class="sqe-diagram-modal-body"></div>
@@ -184,12 +221,12 @@
       const toolbar = document.createElement('div');
       toolbar.className = 'sqe-diagram-toolbar';
       toolbar.innerHTML = `
-        <span class="sqe-diagram-hint">DIAGRAM · 좌우 스크롤 · 확대 보기</span>
+        <span class="sqe-diagram-hint">${txt.cardHint}</span>
         <div class="sqe-diagram-actions">
-          <button type="button" class="sqe-diagram-btn" data-act="out" aria-label="축소">−</button>
+          <button type="button" class="sqe-diagram-btn" data-act="out" aria-label="${txt.zoomOut}">−</button>
           <button type="button" class="sqe-diagram-btn" data-act="reset">100%</button>
-          <button type="button" class="sqe-diagram-btn" data-act="in" aria-label="확대">+</button>
-          <button type="button" class="sqe-diagram-btn sqe-diagram-btn-primary" data-act="full">전체화면</button>
+          <button type="button" class="sqe-diagram-btn" data-act="in" aria-label="${txt.zoomIn}">+</button>
+          <button type="button" class="sqe-diagram-btn sqe-diagram-btn-primary" data-act="full">${txt.fullscreen}</button>
         </div>
       `;
 

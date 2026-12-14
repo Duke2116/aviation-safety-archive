@@ -1,19 +1,20 @@
+{{- $isEn := eq site.Language.Lang "en" -}}
 {{- if eq .Type "alert" -}}
   {{- $kind := lower (.AlertType | default "note") -}}
   {{- $icon := "ℹ️" -}}
-  {{- $label := "NOTE · 참고" -}}
+  {{- $label := cond $isEn "NOTE" "NOTE · 참고" -}}
   {{- if eq $kind "important" -}}
     {{- $icon = "📌" -}}
-    {{- $label = "IMPORTANT · 핵심 요약" -}}
+    {{- $label = cond $isEn "IMPORTANT · KEY SUMMARY" "IMPORTANT · 핵심 요약" -}}
   {{- else if eq $kind "tip" -}}
     {{- $icon = "💡" -}}
-    {{- $label = "TIP · 실무 팁" -}}
+    {{- $label = cond $isEn "TIP · PRACTICAL INSIGHT" "TIP · 실무 팁" -}}
   {{- else if eq $kind "warning" -}}
     {{- $icon = "⚠️" -}}
-    {{- $label = "WARNING · 주의 · 예외 조항" -}}
+    {{- $label = cond $isEn "WARNING · CAUTION & EXCEPTIONS" "WARNING · 주의 · 예외 조항" -}}
   {{- else if eq $kind "caution" -}}
     {{- $icon = "🚨" -}}
-    {{- $label = "CAUTION · 유의사항" -}}
+    {{- $label = cond $isEn "CAUTION" "CAUTION · 유의사항" -}}
   {{- end -}}
   <div class="sqe-alert sqe-alert-{{ $kind }}">
     <div class="sqe-alert-header">
