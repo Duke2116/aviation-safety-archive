@@ -50,11 +50,11 @@
 - `roadmap/config.json`의 `publishing.git_publish_enabled` 값을 확인합니다:
   - **`false` (로컬 준비 모드)**: 로컬 저장소(`content/posts/...`)에 저장 완료 후 요약 로그만 남깁니다.
   - **`true` (GitHub Pages 100% 무인 발행 모드)**:
-    1. `git status`로 `inbox/icao/*.pdf`나 `cache/` 파일이 스테이징되지 않았는지 확인합니다.
-    2. `git add content/ roadmap/master_roadmap.json DASHBOARD.md`
-    3. `git commit -m "post: <doc_ref> <title_ko 요약>"`
-    4. `git push origin main`
-    5. Push가 완료되면 GitHub Actions(`.github/workflows/hugo.yml`)가 자동으로 Hugo 빌드 및 GitHub Pages 라이브 배포를 완료합니다.
+    1. `git -C C:\Users\songh\.gemini\antigravity\scratch\aviation-safety-archive status`로 `inbox/icao/*.pdf`나 `cache/` 파일이 스테이징되지 않았는지 확인합니다.
+    2. `git -C C:\Users\songh\.gemini\antigravity\scratch\aviation-safety-archive add content/ roadmap/master_roadmap.json DASHBOARD.md`
+    3. `git -C C:\Users\songh\.gemini\antigravity\scratch\aviation-safety-archive commit -m "post: <doc_ref> <title_ko 요약>"`
+    4. `git -C C:\Users\songh\.gemini\antigravity\scratch\aviation-safety-archive push origin main` (네트워크 접근 필요)
+    5. Push가 완료되면 GitHub Actions(`.github/workflows/hugo.yml`)가 자동으로 Hugo 빌드 및 GitHub Pages(`https://Duke2116.github.io/aviation-safety-archive/`) 라이브 배포를 완료합니다.
 
 ---
 

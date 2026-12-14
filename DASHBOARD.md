@@ -1,7 +1,9 @@
 # Aviation Safety & EBT Archive — 발행 현황 대시보드
 
 - **스케줄**: 매주 화·금 오전 09:00 (`America/New_York`)
-- **발행 모드**: 로컬 준비 모드 (`git_publish_enabled: false` — GitHub 연동 후 `true`로 전환)
+- **발행 모드**: GitHub Pages 100% 무인 자동 발행 (`git_publish_enabled: true`)
+- **라이브 블로그 주소**: https://Duke2116.github.io/aviation-safety-archive/
+- **GitHub 저장소**: https://github.com/Duke2116/aviation-safety-archive
 - **로컬 ICAO 입력 폴더**: `inbox/icao/`
 - **Google Drive 입력 폴더**: `Aviation-Blog-Inbox` (ICAO 외 FAA/참고자료)
 
