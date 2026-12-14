@@ -1,6 +1,6 @@
 ---
 title: "항공안전·품질경영(SMS·QMS)과 EBT/CBTA 마스터 로드맵 소개"
-date: 2026-12-14T09:00:00-05:00
+date: 2026-12-14T01:00:00-05:00
 draft: false
 categories:
   - "cross-reference"

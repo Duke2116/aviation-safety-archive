@@ -6,6 +6,7 @@ theme: "PaperMod"
 pagination:
   pagerSize: 10
 enableRobotsTXT: true
+buildFuture: true
 hasCJKLanguage: true
 
 outputs:
@@ -54,19 +55,19 @@ menu:
   main:
     - identifier: sms-data
       name: "데이터 안전관리"
-      url: "/categories/sms-data/"
+      url: "/posts/sms-data/"
       weight: 10
     - identifier: qms-quality
       name: "품질경영 (QMS)"
-      url: "/categories/qms-quality/"
+      url: "/posts/qms-quality/"
       weight: 20
     - identifier: ebt-cbta
       name: "EBT · CBTA"
-      url: "/categories/ebt-cbta/"
+      url: "/posts/ebt-cbta/"
       weight: 30
     - identifier: cross-ref
       name: "비교 · 통합"
-      url: "/categories/cross-reference/"
+      url: "/posts/cross-reference/"
       weight: 40
     - identifier: archives
       name: "아카이브"

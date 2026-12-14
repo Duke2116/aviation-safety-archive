@@ -9,6 +9,7 @@
 
 ## 2. Hugo Frontmatter 규격
 모든 글은 `content/posts/<category>/<YYYY-MM-DD>-<slug>.md` 경로에 저장하며, 아래 YAML 프론트매터를 반드시 포함합니다.
+- **중요**: `date`는 반드시 **실행 시점의 현재 로컬 시각(또는 과거 시각)**으로 기록하며, 미래 시각을 넣지 않습니다. (예: GitHub Actions UTC 시간차로 글이 누락되지 않도록 주의)
 
 ```yaml
 ---
