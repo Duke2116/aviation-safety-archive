@@ -47,7 +47,6 @@
               break;
             }
           }
-          // If scrolled to the very bottom, activate the last heading
           if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
             current = entries[entries.length - 1];
           }
@@ -81,86 +80,242 @@
   import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
 
   const blocks = Array.from(document.querySelectorAll('pre.mermaid'));
-  blocks.forEach((el) => {
-    if (!el.dataset.mermaidSrc) {
-      el.dataset.mermaidSrc = el.textContent.trim();
-    }
-  });
+  if (blocks.length > 0) {
+    // Build shared Fullscreen Modal once
+    let modal = document.querySelector('.sqe-diagram-modal');
+    let modalBody = null;
+    let modalScaleLabel = null;
+    let modalScale = 1.15;
 
-  async function renderMermaid() {
-    if (document.fonts && document.fonts.ready) {
-      await document.fonts.ready;
-    }
-    const isDark = document.documentElement.dataset.theme === 'dark' || document.body.classList.contains('dark');
-    mermaid.initialize({
-      startOnLoad: false,
-      theme: 'base',
-      htmlLabels: false,
-      flowchart: {
+    const ensureModal = () => {
+      if (modal) return;
+      modal = document.createElement('div');
+      modal.className = 'sqe-diagram-modal';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.innerHTML = `
+        <div class="sqe-diagram-modal-dialog">
+          <div class="sqe-diagram-toolbar">
+            <span class="sqe-diagram-hint">DIAGRAM · 전체화면 확대 보기</span>
+            <div class="sqe-diagram-actions">
+              <button type="button" class="sqe-diagram-btn" data-modal-act="out" aria-label="축소">−</button>
+              <button type="button" class="sqe-diagram-btn" data-modal-act="reset">100%</button>
+              <button type="button" class="sqe-diagram-btn" data-modal-act="in" aria-label="확대">+</button>
+              <button type="button" class="sqe-diagram-btn sqe-diagram-btn-primary" data-modal-act="close">닫기 (ESC)</button>
+            </div>
+          </div>
+          <div class="sqe-diagram-modal-body"></div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+      modalBody = modal.querySelector('.sqe-diagram-modal-body');
+      modalScaleLabel = modal.querySelector('[data-modal-act="reset"]');
+
+      const applyModalZoom = () => {
+        const svg = modalBody.querySelector('svg');
+        if (!svg) return;
+        const baseW = parseFloat(svg.dataset.baseWidth || '720');
+        svg.style.width = `${Math.round(baseW * modalScale)}px`;
+        svg.style.height = 'auto';
+        modalScaleLabel.textContent = `${Math.round(modalScale * 100)}%`;
+      };
+
+      const closeModal = () => {
+        modal.classList.remove('is-open');
+        document.body.style.overflow = '';
+      };
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+        const btn = e.target.closest('[data-modal-act]');
+        if (!btn) return;
+        const act = btn.dataset.modalAct;
+        if (act === 'close') closeModal();
+        else if (act === 'in') { modalScale = Math.min(2.4, modalScale + 0.2); applyModalZoom(); }
+        else if (act === 'out') { modalScale = Math.max(0.6, modalScale - 0.2); applyModalZoom(); }
+        else if (act === 'reset') { modalScale = 1.0; applyModalZoom(); }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+      });
+
+      modal._openWithSvg = (sourceSvg) => {
+        const clone = sourceSvg.cloneNode(true);
+        const baseW = parseFloat(sourceSvg.dataset.baseWidth || '720');
+        clone.dataset.baseWidth = String(baseW);
+        modalBody.innerHTML = '';
+        modalBody.appendChild(clone);
+        modal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+        const avail = Math.max(320, modalBody.clientWidth - 48);
+        modalScale = baseW < avail ? Math.min(1.4, Math.max(1.0, avail / baseW)) : 1.0;
+        applyModalZoom();
+      };
+    };
+
+    ensureModal();
+
+    const applyCardZoom = (pre, scale) => {
+      pre.dataset.scale = String(scale);
+      const card = pre.closest('.sqe-diagram-card');
+      const resetBtn = card ? card.querySelector('[data-act="reset"]') : null;
+      if (resetBtn) resetBtn.textContent = `${Math.round(scale * 100)}%`;
+      const svg = pre.querySelector('svg');
+      if (!svg) return;
+      const baseW = parseFloat(svg.dataset.baseWidth || '720');
+      svg.style.width = `${Math.round(baseW * scale)}px`;
+      svg.style.height = 'auto';
+    };
+
+    // Wrap each pre.mermaid once in .sqe-diagram-card
+    blocks.forEach((pre) => {
+      if (!pre.dataset.mermaidSrc) {
+        pre.dataset.mermaidSrc = pre.textContent.trim();
+      }
+      if (!pre.dataset.scale) {
+        pre.dataset.scale = '1';
+      }
+      if (pre.closest('.sqe-diagram-card')) return;
+
+      const card = document.createElement('div');
+      card.className = 'sqe-diagram-card';
+
+      const toolbar = document.createElement('div');
+      toolbar.className = 'sqe-diagram-toolbar';
+      toolbar.innerHTML = `
+        <span class="sqe-diagram-hint">DIAGRAM · 좌우 스크롤 · 확대 보기</span>
+        <div class="sqe-diagram-actions">
+          <button type="button" class="sqe-diagram-btn" data-act="out" aria-label="축소">−</button>
+          <button type="button" class="sqe-diagram-btn" data-act="reset">100%</button>
+          <button type="button" class="sqe-diagram-btn" data-act="in" aria-label="확대">+</button>
+          <button type="button" class="sqe-diagram-btn sqe-diagram-btn-primary" data-act="full">전체화면</button>
+        </div>
+      `;
+
+      const viewport = document.createElement('div');
+      viewport.className = 'sqe-diagram-viewport';
+
+      pre.parentNode.insertBefore(card, pre);
+      viewport.appendChild(pre);
+      card.appendChild(toolbar);
+      card.appendChild(viewport);
+
+      toolbar.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-act]');
+        if (!btn) return;
+        const act = btn.dataset.act;
+        let scale = parseFloat(pre.dataset.scale || '1');
+        if (act === 'in') {
+          scale = Math.min(2.2, scale + 0.2);
+          applyCardZoom(pre, scale);
+        } else if (act === 'out') {
+          scale = Math.max(0.6, scale - 0.2);
+          applyCardZoom(pre, scale);
+        } else if (act === 'reset') {
+          applyCardZoom(pre, 1.0);
+        } else if (act === 'full') {
+          const svg = pre.querySelector('svg');
+          if (svg && modal._openWithSvg) modal._openWithSvg(svg);
+        }
+      });
+    });
+
+    async function renderMermaid() {
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+      const isDark = document.documentElement.dataset.theme === 'dark' || document.body.classList.contains('dark');
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
         htmlLabels: false,
-        useMaxWidth: true,
-        wrappingWidth: 280,
-        padding: 20,
-        nodeSpacing: 44,
-        rankSpacing: 52
-      },
-      themeVariables: isDark
-        ? {
-            darkMode: true,
-            background: '#161B22',
-            primaryColor: '#1E3A8A',
-            primaryTextColor: '#F0F6FC',
-            primaryBorderColor: '#38BDF8',
-            secondaryColor: '#064E3B',
-            secondaryTextColor: '#ECFDF5',
-            secondaryBorderColor: '#34D399',
-            tertiaryColor: '#3B0764',
-            tertiaryTextColor: '#F5F3FF',
-            tertiaryBorderColor: '#A78BFA',
-            lineColor: '#60A5FA',
-            textColor: '#E6EDF3',
-            clusterBkg: '#0D1117',
-            clusterBorder: '#30363D',
-            fontFamily: 'Pretendard Variable, Pretendard, sans-serif',
-            fontSize: '14px'
+        flowchart: {
+          htmlLabels: false,
+          useMaxWidth: false,
+          wrappingWidth: 200,
+          padding: 16,
+          nodeSpacing: 34,
+          rankSpacing: 44
+        },
+        themeVariables: isDark
+          ? {
+              darkMode: true,
+              background: '#161B22',
+              primaryColor: '#1E3A8A',
+              primaryTextColor: '#F0F6FC',
+              primaryBorderColor: '#38BDF8',
+              secondaryColor: '#064E3B',
+              secondaryTextColor: '#ECFDF5',
+              secondaryBorderColor: '#34D399',
+              tertiaryColor: '#3B0764',
+              tertiaryTextColor: '#F5F3FF',
+              tertiaryBorderColor: '#A78BFA',
+              lineColor: '#60A5FA',
+              textColor: '#E6EDF3',
+              clusterBkg: '#0D1117',
+              clusterBorder: '#30363D',
+              fontFamily: 'Pretendard Variable, Pretendard, sans-serif',
+              fontSize: '15px'
+            }
+          : {
+              darkMode: false,
+              background: '#FFFFFF',
+              primaryColor: '#EFF6FF',
+              primaryTextColor: '#1F2328',
+              primaryBorderColor: '#1E3A8A',
+              secondaryColor: '#ECFDF5',
+              secondaryTextColor: '#064E3B',
+              secondaryBorderColor: '#047857',
+              tertiaryColor: '#F5F3FF',
+              tertiaryTextColor: '#4C1D95',
+              tertiaryBorderColor: '#6D28D9',
+              lineColor: '#1E3A8A',
+              textColor: '#1F2328',
+              clusterBkg: '#F6F8FA',
+              clusterBorder: '#D0D7DE',
+              fontFamily: 'Pretendard Variable, Pretendard, sans-serif',
+              fontSize: '15px'
+            }
+      });
+
+      blocks.forEach((el) => {
+        el.removeAttribute('data-processed');
+        el.innerHTML = '';
+        el.textContent = el.dataset.mermaidSrc;
+      });
+
+      await mermaid.run({ nodes: blocks });
+
+      blocks.forEach((pre) => {
+        const svg = pre.querySelector('svg');
+        if (!svg) return;
+        const vbAttr = svg.getAttribute('viewBox');
+        let baseW = 720;
+        if (vbAttr) {
+          const parts = vbAttr.trim().split(/[\s,]+/);
+          if (parts.length === 4 && parseFloat(parts[2]) > 0) {
+            baseW = parseFloat(parts[2]);
           }
-        : {
-            darkMode: false,
-            background: '#FFFFFF',
-            primaryColor: '#EFF6FF',
-            primaryTextColor: '#1F2328',
-            primaryBorderColor: '#1E3A8A',
-            secondaryColor: '#ECFDF5',
-            secondaryTextColor: '#064E3B',
-            secondaryBorderColor: '#047857',
-            tertiaryColor: '#F5F3FF',
-            tertiaryTextColor: '#4C1D95',
-            tertiaryBorderColor: '#6D28D9',
-            lineColor: '#1E3A8A',
-            textColor: '#1F2328',
-            clusterBkg: '#F6F8FA',
-            clusterBorder: '#D0D7DE',
-            fontFamily: 'Pretendard Variable, Pretendard, sans-serif',
-            fontSize: '14px'
-          }
-    });
+        } else if (svg.getBoundingClientRect().width > 0) {
+          baseW = svg.getBoundingClientRect().width;
+        }
+        svg.dataset.baseWidth = String(baseW);
+        svg.removeAttribute('width');
+        svg.removeAttribute('height');
+        svg.style.maxWidth = 'none';
+        applyCardZoom(pre, parseFloat(pre.dataset.scale || '1'));
+      });
+    }
 
-    blocks.forEach((el) => {
-      el.removeAttribute('data-processed');
-      el.innerHTML = '';
-      el.textContent = el.dataset.mermaidSrc;
-    });
+    await renderMermaid();
 
-    await mermaid.run({ nodes: blocks });
-  }
-
-  await renderMermaid();
-
-  const toggleBtn = document.getElementById('theme-toggle');
-  if (toggleBtn) {
-    toggleBtn.addEventListener('click', () => {
-      window.setTimeout(() => { renderMermaid(); }, 40);
-    });
+    const toggleBtn = document.getElementById('theme-toggle');
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        window.setTimeout(() => { renderMermaid(); }, 40);
+      });
+    }
   }
 </script>
 {{- end }}

@@ -787,29 +787,143 @@ button#theme-toggle:hover {
 }
 
 /* ==========================================================================
-   Mermaid Diagram Container
+   Mermaid Diagram Card, Scroll Stage, Toolbar & Fullscreen Lightbox
    ========================================================================== */
-pre.mermaid {
-  background: var(--entry) !important;
+.sqe-diagram-card {
+  background: var(--entry);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 1.35rem 1rem;
   margin: 1.5em 0;
   box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.sqe-diagram-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  background: var(--quote-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 0.45rem 0.85rem;
+}
+
+.sqe-diagram-hint {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--secondary);
+}
+
+.sqe-diagram-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.sqe-diagram-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  padding: 0 0.55rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--entry);
+  color: var(--primary);
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.sqe-diagram-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.sqe-diagram-btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+.sqe-diagram-btn-primary:hover {
+  background: var(--accent-cyan);
+  border-color: var(--accent-cyan);
+  color: #FFFFFF;
+}
+
+.sqe-diagram-viewport {
   overflow-x: auto;
+  overflow-y: hidden;
+  padding: 1.25rem 1rem;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+pre.mermaid {
+  background: transparent !important;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  box-shadow: none;
   text-align: center;
 }
 
 pre.mermaid svg {
-  max-width: 100%;
+  max-width: none !important;
   height: auto;
+  display: inline-block;
 }
 
-pre.mermaid foreignObject div,
-pre.mermaid .nodeLabel,
-pre.mermaid .edgeLabel {
-  white-space: normal !important;
-  word-break: keep-all;
+/* Fullscreen Lightbox Modal */
+.sqe-diagram-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(13, 17, 23, 0.78);
+  backdrop-filter: blur(4px);
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.sqe-diagram-modal.is-open {
+  display: flex;
+}
+
+.sqe-diagram-modal-dialog {
+  display: flex;
+  flex-direction: column;
+  width: 94vw;
+  height: 90vh;
+  max-width: 1480px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.sqe-diagram-modal-body {
+  flex: 1;
+  overflow: auto;
+  padding: 1.5rem;
+  text-align: center;
+  background: var(--theme);
+}
+
+.sqe-diagram-modal-body svg {
+  max-width: none !important;
+  height: auto;
+  display: inline-block;
 }
 
 /* ==========================================================================
