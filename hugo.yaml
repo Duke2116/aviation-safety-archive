@@ -3,7 +3,8 @@ languageCode: "ko-kr"
 defaultContentLanguage: "ko"
 title: "Aviation Safety & EBT Archive"
 theme: "PaperMod"
-paginate: 10
+pagination:
+  pagerSize: 10
 enableRobotsTXT: true
 hasCJKLanguage: true
 
