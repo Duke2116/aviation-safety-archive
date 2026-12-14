@@ -1,6 +1,7 @@
 ---
 title: "ICAO Doc 9995 (EBT Manual) 핵심 정리 ①: 증거기반훈련의 철학과 Baseline EBT 모듈 구조"
 date: 2026-12-14T06:15:00-05:00
+weight: 19
 draft: false
 categories:
   - "ebt-cbta"

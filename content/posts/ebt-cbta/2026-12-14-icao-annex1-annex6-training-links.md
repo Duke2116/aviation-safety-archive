@@ -1,6 +1,7 @@
 ---
 title: "ICAO Annex 1 & Annex 6 Part I: CBTA·EBT·FDAP의 국제표준(SARPs) 법적 근거 총정리"
 date: 2026-12-14T07:15:00-05:00
+weight: 23
 draft: false
 categories:
   - "ebt-cbta"

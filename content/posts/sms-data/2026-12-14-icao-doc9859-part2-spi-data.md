@@ -1,6 +1,7 @@
 ---
 title: "ICAO Doc 9859 (SMM) 핵심 정리 ②: 안전성과지표(SPI/SPT) 설계와 안전데이터 분석"
 date: 2026-12-14T04:15:00-05:00
+weight: 11
 draft: false
 categories:
   - "sms-data"

@@ -1,6 +1,7 @@
 ---
 title: "ICAO Doc 10159 (Safety Intelligence Manual): 데이터에서 안전 인텔리전스로의 전환"
 date: 2026-12-14T05:30:00-05:00
+weight: 16
 draft: false
 categories:
   - "sms-data"

@@ -1,6 +1,7 @@
 ---
 title: "ICAO Doc 9868 (PANS-TRG): CBTA(역량기반 훈련·평가) 프레임워크와 Adapted Competency Model"
 date: 2026-12-14T06:00:00-05:00
+weight: 18
 draft: false
 categories:
   - "ebt-cbta"

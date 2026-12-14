@@ -1,6 +1,7 @@
 ---
 title: "IATA IOSA (ORG · FLT): 글로벌 항공사 운항 품질보증(QA) 및 적합성 감사 표준(ISARPs)"
 date: 2026-12-14T05:00:00-05:00
+weight: 14
 draft: false
 categories:
   - "qms-quality"

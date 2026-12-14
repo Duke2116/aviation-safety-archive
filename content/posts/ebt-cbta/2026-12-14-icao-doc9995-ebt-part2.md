@@ -1,6 +1,7 @@
 ---
 title: "ICAO Doc 9995 (EBT Manual) 핵심 정리 ②: 평가 척도(Grading), 교관 표준화, 데이터 피드백 루프"
 date: 2026-12-14T06:30:00-05:00
+weight: 20
 draft: false
 categories:
   - "ebt-cbta"

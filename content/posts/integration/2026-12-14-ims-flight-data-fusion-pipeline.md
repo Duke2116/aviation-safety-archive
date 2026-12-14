@@ -1,6 +1,7 @@
 ---
 title: "FOQA/FDAP + ASAP + LOSA 이종 운항 데이터 융합 파이프라인 설계"
 date: 2026-12-14T07:45:00-05:00
+weight: 25
 draft: false
 categories:
   - "integration"

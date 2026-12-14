@@ -1,6 +1,7 @@
 ---
 title: "ICAO Doc 8335 & Annex 6 Part I: 운항 품질관리(Flight Ops QA)·운항통제 및 지속적 감독 체계"
 date: 2026-12-14T04:30:00-05:00
+weight: 12
 draft: false
 categories:
   - "qms-quality"

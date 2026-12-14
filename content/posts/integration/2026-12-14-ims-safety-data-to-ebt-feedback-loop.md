@@ -1,6 +1,7 @@
 ---
 title: "운항 안전·품질 데이터에서 EBT/AQP 훈련 시나리오로의 자동 연계 및 효과 검증"
 date: 2026-12-14T08:00:00-05:00
+weight: 26
 draft: false
 categories:
   - "integration"

@@ -1,6 +1,7 @@
 ---
 title: "ICAO Doc 9859 (SMM) 핵심 정리 ①: 안전위험관리(SRM)와 안전보증(SA)의 폐루프"
 date: 2026-12-14T04:00:00-05:00
+weight: 10
 draft: false
 categories:
   - "sms-data"

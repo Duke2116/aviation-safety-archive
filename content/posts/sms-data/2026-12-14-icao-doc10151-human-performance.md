@@ -1,6 +1,7 @@
 ---
 title: "ICAO Doc 10151: 인적요인(Human Performance)과 데이터 기반 시스템 안전 관점"
 date: 2026-12-14T05:45:00-05:00
+weight: 17
 draft: false
 categories:
   - "sms-data"

@@ -1,6 +1,7 @@
 ---
 title: "[종합 아키텍처] 운항 중심 폐루프(Closed-Loop) 데이터 기반 안전·품질·훈련(SQE) 통합 시스템"
 date: 2026-12-14T08:15:00-05:00
+weight: 27
 draft: false
 categories:
   - "integration"

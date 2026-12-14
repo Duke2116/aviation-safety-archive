@@ -1,6 +1,7 @@
 ---
 title: "ICAO Annex 19 (Safety Management): SSP, SMS, 그리고 SDCPS 안전데이터 보호 체계"
 date: 2026-12-14T03:45:00-05:00
+weight: 9
 draft: false
 categories:
   - "sms-data"

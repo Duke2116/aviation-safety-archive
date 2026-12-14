@@ -1,6 +1,7 @@
 ---
 title: "ICAO Doc 9941: CBTA 훈련과정 개발 방법론(ADDIE 확장 모델) 실무 가이드"
 date: 2026-12-14T06:45:00-05:00
+weight: 21
 draft: false
 categories:
   - "ebt-cbta"

@@ -1,6 +1,7 @@
 ---
 title: "운항 QA(IEP·IOSA) + 운항 SMS 통합경영(IMS) 거버넌스 설계"
 date: 2026-12-14T07:30:00-05:00
+weight: 24
 draft: false
 categories:
   - "integration"
