@@ -1,47 +1,166 @@
+<script>
+  (function () {
+    // 1. Ensure .top-link appears reliably after scrolling 300px
+    const topLink = document.getElementById('top-link');
+    if (topLink) {
+      const updateTopLink = () => {
+        if (window.scrollY > 300) {
+          topLink.classList.remove('hidden');
+          topLink.classList.add('is-visible');
+        } else {
+          topLink.classList.remove('is-visible');
+          topLink.classList.add('hidden');
+        }
+      };
+      window.addEventListener('scroll', updateTopLink, { passive: true });
+      updateTopLink();
+    }
+
+    // 2. Deterministic Desktop Sticky TOC ScrollSpy
+    const toc = document.querySelector('.post-single > details.toc');
+    if (toc) {
+      if (window.innerWidth >= 1280) {
+        toc.setAttribute('open', '');
+      }
+
+      const links = Array.from(toc.querySelectorAll('#TableOfContents a[href^="#"]'));
+      const entries = links
+        .map((link) => {
+          const id = decodeURIComponent(link.getAttribute('href').slice(1));
+          const el = document.getElementById(id);
+          return el ? { el, link } : null;
+        })
+        .filter(Boolean);
+
+      if (entries.length > 0) {
+        let activeLink = null;
+        let ticking = false;
+
+        const updateActiveHeading = () => {
+          ticking = false;
+          let current = entries[0];
+          const threshold = 132;
+          for (const item of entries) {
+            if (item.el.getBoundingClientRect().top <= threshold) {
+              current = item;
+            } else {
+              break;
+            }
+          }
+          // If scrolled to the very bottom, activate the last heading
+          if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+            current = entries[entries.length - 1];
+          }
+          if (current && activeLink !== current.link) {
+            links.forEach((l) => l.classList.remove('is-active'));
+            current.link.classList.add('is-active');
+            activeLink = current.link;
+            if (window.innerWidth >= 1280) {
+              current.link.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+            }
+          }
+        };
+
+        const onScroll = () => {
+          if (!ticking) {
+            ticking = true;
+            window.requestAnimationFrame(updateActiveHeading);
+          }
+        };
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll, { passive: true });
+        updateActiveHeading();
+      }
+    }
+  })();
+</script>
+
 {{- if .Store.Get "hasMermaid" }}
 <script type="module">
   import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-  const isDark = document.documentElement.dataset.theme === 'dark' || document.body.classList.contains('dark');
-  mermaid.initialize({
-    startOnLoad: true,
-    theme: 'base',
-    themeVariables: isDark
-      ? {
-          darkMode: true,
-          background: '#111827',
-          primaryColor: '#1e3a8a',
-          primaryTextColor: '#f8fafc',
-          primaryBorderColor: '#38bdf8',
-          secondaryColor: '#064e3b',
-          secondaryTextColor: '#ecfdf5',
-          secondaryBorderColor: '#34d399',
-          tertiaryColor: '#3b0764',
-          tertiaryTextColor: '#f5f3ff',
-          tertiaryBorderColor: '#a78bfa',
-          lineColor: '#60a5fa',
-          textColor: '#e2e8f0',
-          clusterBkg: '#0f172a',
-          clusterBorder: '#334155',
-          fontFamily: 'Pretendard Variable, Pretendard, sans-serif'
-        }
-      : {
-          darkMode: false,
-          background: '#ffffff',
-          primaryColor: '#eff6ff',
-          primaryTextColor: '#0f172a',
-          primaryBorderColor: '#1d4ed8',
-          secondaryColor: '#ecfdf5',
-          secondaryTextColor: '#064e3b',
-          secondaryBorderColor: '#047857',
-          tertiaryColor: '#f5f3ff',
-          tertiaryTextColor: '#4c1d95',
-          tertiaryBorderColor: '#6d28d9',
-          lineColor: '#2563eb',
-          textColor: '#1e293b',
-          clusterBkg: '#f8fafc',
-          clusterBorder: '#cbd5e1',
-          fontFamily: 'Pretendard Variable, Pretendard, sans-serif'
-        }
+
+  const blocks = Array.from(document.querySelectorAll('pre.mermaid'));
+  blocks.forEach((el) => {
+    if (!el.dataset.mermaidSrc) {
+      el.dataset.mermaidSrc = el.textContent.trim();
+    }
   });
+
+  async function renderMermaid() {
+    if (document.fonts && document.fonts.ready) {
+      await document.fonts.ready;
+    }
+    const isDark = document.documentElement.dataset.theme === 'dark' || document.body.classList.contains('dark');
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'base',
+      htmlLabels: false,
+      flowchart: {
+        htmlLabels: false,
+        useMaxWidth: true,
+        wrappingWidth: 280,
+        padding: 20,
+        nodeSpacing: 44,
+        rankSpacing: 52
+      },
+      themeVariables: isDark
+        ? {
+            darkMode: true,
+            background: '#161B22',
+            primaryColor: '#1E3A8A',
+            primaryTextColor: '#F0F6FC',
+            primaryBorderColor: '#38BDF8',
+            secondaryColor: '#064E3B',
+            secondaryTextColor: '#ECFDF5',
+            secondaryBorderColor: '#34D399',
+            tertiaryColor: '#3B0764',
+            tertiaryTextColor: '#F5F3FF',
+            tertiaryBorderColor: '#A78BFA',
+            lineColor: '#60A5FA',
+            textColor: '#E6EDF3',
+            clusterBkg: '#0D1117',
+            clusterBorder: '#30363D',
+            fontFamily: 'Pretendard Variable, Pretendard, sans-serif',
+            fontSize: '14px'
+          }
+        : {
+            darkMode: false,
+            background: '#FFFFFF',
+            primaryColor: '#EFF6FF',
+            primaryTextColor: '#1F2328',
+            primaryBorderColor: '#1E3A8A',
+            secondaryColor: '#ECFDF5',
+            secondaryTextColor: '#064E3B',
+            secondaryBorderColor: '#047857',
+            tertiaryColor: '#F5F3FF',
+            tertiaryTextColor: '#4C1D95',
+            tertiaryBorderColor: '#6D28D9',
+            lineColor: '#1E3A8A',
+            textColor: '#1F2328',
+            clusterBkg: '#F6F8FA',
+            clusterBorder: '#D0D7DE',
+            fontFamily: 'Pretendard Variable, Pretendard, sans-serif',
+            fontSize: '14px'
+          }
+    });
+
+    blocks.forEach((el) => {
+      el.removeAttribute('data-processed');
+      el.innerHTML = '';
+      el.textContent = el.dataset.mermaidSrc;
+    });
+
+    await mermaid.run({ nodes: blocks });
+  }
+
+  await renderMermaid();
+
+  const toggleBtn = document.getElementById('theme-toggle');
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      window.setTimeout(() => { renderMermaid(); }, 40);
+    });
+  }
 </script>
 {{- end }}

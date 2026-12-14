@@ -1,0 +1,31 @@
+{{- if eq .Type "alert" -}}
+  {{- $kind := lower (.AlertType | default "note") -}}
+  {{- $icon := "ℹ️" -}}
+  {{- $label := "NOTE · 참고" -}}
+  {{- if eq $kind "important" -}}
+    {{- $icon = "📌" -}}
+    {{- $label = "IMPORTANT · 핵심 요약" -}}
+  {{- else if eq $kind "tip" -}}
+    {{- $icon = "💡" -}}
+    {{- $label = "TIP · 실무 팁" -}}
+  {{- else if eq $kind "warning" -}}
+    {{- $icon = "⚠️" -}}
+    {{- $label = "WARNING · 주의 · 예외 조항" -}}
+  {{- else if eq $kind "caution" -}}
+    {{- $icon = "🚨" -}}
+    {{- $label = "CAUTION · 유의사항" -}}
+  {{- end -}}
+  <div class="sqe-alert sqe-alert-{{ $kind }}">
+    <div class="sqe-alert-header">
+      <span>{{ $icon }}</span>
+      <span>{{ with .AlertTitle }}{{ . }}{{ else }}{{ $label }}{{ end }}</span>
+    </div>
+    <div class="sqe-alert-body">
+      {{ .Text }}
+    </div>
+  </div>
+{{- else -}}
+  <blockquote>
+    {{ .Text }}
+  </blockquote>
+{{- end -}}
