@@ -7,13 +7,13 @@
 - **로컬 ICAO 입력 폴더**: `inbox/icao/`
 - **Google Drive 입력 폴더**: `Aviation-Blog-Inbox` (ICAO 외 FAA/참고자료)
 
-## 발행 진행 현황 (1 / 28 완료 + 인트로 1편)
+## 발행 진행 현황 (2 / 28 완료 + 인트로 1편)
 
 | # | 상태 | 카테고리 | 기관 | 문서 | 제목 |
 |---|---|---|---|---|---|
 | 00 | ✅ 발행됨 | cross-reference | ICAO · FAA · IAQG | Roadmap | [항공안전·품질경영(SMS·QMS)과 EBT/CBTA 마스터 로드맵 소개](content/posts/cross-reference/2026-12-14-archive-roadmap-intro.md) |
 | 01 | ✅ 발행됨 | sms-data | FAA | 14 CFR Part 5 & AC 120-92D | [FAA 14 CFR Part 5 & AC 120-92D: 항공 서비스 제공자의 데이터 기반 SMS 구축 가이드](content/posts/sms-data/2026-12-14-faa-part5-ac120-92d.md) |
-| 02 | ⏳ 대기 | sms-data | FAA | FAA AC 120-82 | FOQA: 비행자료 품질보증 프로그램의 구조와 데이터 활용 실무 |
+| 02 | ✅ 발행됨 | sms-data | FAA | FAA AC 120-82 | [FAA AC 120-82 (FOQA): 비행자료 품질보증 프로그램의 구조와 데이터 활용 실무](content/posts/sms-data/2026-12-14-faa-ac120-82-foqa.md) |
 | 03 | ⏳ 대기 | qms-quality | FAA | FAA AC 120-59B | IEP: 내부평가 프로그램과 항공 품질보증(QA)·SMS 연계 실무 |
 | 04 | ⏳ 대기 | qms-quality | FAA | FAA AC 145-9A | Part 145 정비조직 품질관리매뉴얼(QCM)과 감항성 품질보증 체계 |
 | 05 | ⏳ 대기 | ebt-cbta | FAA | FAA AC 120-54A | AQP: 데이터 기반 조종사 숙련도 훈련 체계의 5단계 프레임워크 |

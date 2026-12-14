@@ -27,9 +27,9 @@
       "focus": "QAR/FDR 비행자료 수집·비식별화·게이트키퍼(Gatekeeper) 거버넌스, 초과치(Exceedance) 분석과 통계적 추세 감시, 비징벌적(Non-punitive) 데이터 보호 원칙",
       "source_channel": "gdrive_or_web",
       "requires_local_icao_pdf": false,
-      "status": "queued",
-      "published_file": "",
-      "published_at": ""
+      "status": "published",
+      "published_file": "content/posts/sms-data/2026-12-14-faa-ac120-82-foqa.md",
+      "published_at": "2026-12-14T10:00:00-05:00"
     },
     {
       "id": "03-faa-ac120-59b-iep",
