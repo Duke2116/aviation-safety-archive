@@ -21,8 +21,9 @@ defaults:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     env:
-      HUGO_VERSION: 0.160.0
+      HUGO_VERSION: 0.169.0
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -49,7 +50,7 @@ jobs:
           HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
           HUGO_ENVIRONMENT: production
         run: |
-          hugo --gc --minify --buildFuture --baseURL "${{ steps.pages.outputs.base_url }}/"
+          timeout 60 hugo --gc --minify --buildFuture --baseURL "${{ steps.pages.outputs.base_url }}/"
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
