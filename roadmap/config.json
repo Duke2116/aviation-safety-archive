@@ -12,7 +12,7 @@
   },
   "publishing": {
     "platform": "github-pages-hugo",
-    "git_publish_enabled": false,
+    "git_publish_enabled": true,
     "git_remote": "origin",
     "git_branch": "main",
     "posts_per_run": 1,
