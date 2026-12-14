@@ -1,5 +1,5 @@
 baseURL: "https://Duke2116.github.io/aviation-safety-archive/"
-languageCode: "ko-kr"
+locale: "ko-kr"
 defaultContentLanguage: "ko"
 title: "Aviation SQE Archive"
 theme: "PaperMod"
@@ -53,19 +53,19 @@ params:
 
 menu:
   main:
-    - identifier: sms-data
+    - identifier: nav-sms-data
       name: "데이터 안전관리"
       url: "/posts/sms-data/"
       weight: 10
-    - identifier: qms-quality
+    - identifier: nav-qms-quality
       name: "품질경영 (QMS)"
       url: "/posts/qms-quality/"
       weight: 20
-    - identifier: ebt-cbta
+    - identifier: nav-ebt-cbta
       name: "EBT · CBTA"
       url: "/posts/ebt-cbta/"
       weight: 30
-    - identifier: cross-ref
+    - identifier: nav-cross-ref
       name: "비교 · 통합"
       url: "/posts/cross-reference/"
       weight: 40
